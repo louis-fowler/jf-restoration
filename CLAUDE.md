@@ -4,7 +4,7 @@
 
 - **Hosting:** Vercel
 - **Auth:** AWS Cognito (via Amplify)
-- **Storage:** AWS S3 (via Amplify)
+- **Storage:** AWS S3 (via Amplify Storage)
 - Item data is stored as a single `items.json` file in S3
 
 ## CMS
