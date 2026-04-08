@@ -25,6 +25,7 @@ import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
 import RefreshIcon from "@mui/icons-material/Refresh";
 
 import type { Item, ItemDimension } from "@/lib/items";
+import { slugify } from "@/lib/slugify";
 
 type NewImage = { file: File; preview: string };
 
@@ -51,13 +52,6 @@ interface Props {
   onSave: (item: Item, newImageFiles: File[]) => Promise<void>;
 }
 
-function slugify(name: string) {
-  return name
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, "-");
-}
 
 const EMPTY: FormState = {
   name: "",
