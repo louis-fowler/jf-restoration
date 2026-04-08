@@ -272,7 +272,7 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
           <Divider />
 
           {/* Pricing & status */}
-          <Typography variant="subtitle1" fontWeight={600}>
+          <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
             Price & Status
           </Typography>
           <FormControlLabel
@@ -337,7 +337,7 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
           <Divider />
 
           {/* Tags */}
-          <Typography variant="subtitle1" fontWeight={600}>
+          <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
             Tags
           </Typography>
           <TextField
@@ -381,7 +381,7 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
           <Divider />
 
           {/* Dimensions */}
-          <Typography variant="subtitle1" fontWeight={600}>
+          <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
             Dimensions
           </Typography>
           {form.dimensions.map((dim, i) => (
@@ -429,7 +429,7 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
           <Divider />
 
           {/* Images */}
-          <Typography variant="subtitle1" fontWeight={600}>
+          <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
             Images
           </Typography>
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.5 }}>
