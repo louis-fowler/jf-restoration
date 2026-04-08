@@ -1,9 +1,12 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getItem, getItems } from "@/lib/items";
+import { fetchItems } from "@/lib/items";
+
+export const revalidate = 60;
 
 export async function generateStaticParams() {
-  return getItems().map((item) => ({ slug: item.slug }));
+  const items = await fetchItems();
+  return items.map((item) => ({ slug: item.slug }));
 }
 
 export default async function ItemPage({
@@ -12,7 +15,8 @@ export default async function ItemPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const item = getItem(slug);
+  const items = await fetchItems();
+  const item = items.find((i) => i.slug === slug);
 
   if (!item) {
     notFound();
