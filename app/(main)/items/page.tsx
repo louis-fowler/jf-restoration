@@ -1,8 +1,10 @@
 import Link from "next/link";
-import { getItems } from "@/lib/items";
+import { fetchItems } from "@/lib/items";
 
-export default function ItemsPage() {
-  const items = getItems();
+export const revalidate = 60;
+
+export default async function ItemsPage() {
+  const items = await fetchItems();
 
   return (
     <div className="page">

@@ -13,6 +13,7 @@ export type Item = {
   dimensions: ItemDimension[];
   images: string[];
   category: string;
+  tags: string[];
 };
 
 const ITEMS: Item[] = [
@@ -39,6 +40,7 @@ const ITEMS: Item[] = [
       "https://placehold.co/600x450/c0a880/796040?text=Close+Up",
     ],
     category: "Bookcases",
+    tags: [],
   },
   {
     id: "2",
@@ -58,6 +60,7 @@ const ITEMS: Item[] = [
       "https://placehold.co/600x450/b8a88a/696444?text=Side+View",
     ],
     category: "Bookcases",
+    tags: [],
   },
   {
     id: "3",
@@ -77,6 +80,7 @@ const ITEMS: Item[] = [
       "https://placehold.co/600x450/7a4e2c/f5ece4?text=Cabinet+Open",
     ],
     category: "Cabinets",
+    tags: [],
   },
   {
     id: "4",
@@ -96,6 +100,7 @@ const ITEMS: Item[] = [
       "https://placehold.co/600x450/b8a88a/696444?text=Table+Detail",
     ],
     category: "Tables",
+    tags: [],
   },
   {
     id: "5",
@@ -115,6 +120,7 @@ const ITEMS: Item[] = [
       "https://placehold.co/600x450/d0c09a/896654?text=Leg+Detail",
     ],
     category: "Tables",
+    tags: [],
   },
   {
     id: "6",
@@ -136,6 +142,7 @@ const ITEMS: Item[] = [
       "https://placehold.co/600x450/d8c8aa/896664?text=Top+View",
     ],
     category: "Drawers & Cabinets",
+    tags: [],
   },
   {
     id: "7",
@@ -156,6 +163,7 @@ const ITEMS: Item[] = [
       "https://placehold.co/600x450/e4c8a6/9b7654?text=Grain+Detail",
     ],
     category: "Drawers & Cabinets",
+    tags: [],
   },
   {
     id: "8",
@@ -176,6 +184,7 @@ const ITEMS: Item[] = [
       "https://placehold.co/600x450/6c4d3e/f5ece4?text=Side+View",
     ],
     category: "Desks",
+    tags: [],
   },
   {
     id: "9",
@@ -195,13 +204,30 @@ const ITEMS: Item[] = [
       "https://placehold.co/600x450/b8a88a/696444?text=Drawer+Detail",
     ],
     category: "Tables",
+    tags: [],
   },
 ];
 
+/** Hardcoded fallback used when S3 is not configured (local dev). */
 export function getItems(): Item[] {
   return ITEMS;
 }
 
-export function getItem(slug: string): Item | undefined {
-  return ITEMS.find((item) => item.slug === slug);
+/**
+ * Fetches items from S3 when S3_BUCKET_URL is set, otherwise falls back to
+ * the hardcoded list. Use this in all server components.
+ */
+export async function fetchItems(): Promise<Item[]> {
+  const bucketUrl = process.env.S3_BUCKET_URL;
+  if (!bucketUrl) return getItems();
+
+  try {
+    const res = await fetch(`${bucketUrl}/items.json`, {
+      next: { revalidate: 60 },
+    });
+    if (!res.ok) return getItems();
+    return res.json();
+  } catch {
+    return getItems();
+  }
 }

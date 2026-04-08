@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Header from "./components/Header";
 
 export const metadata: Metadata = {
   title: "John Fowler Restoration",
@@ -15,16 +14,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
-        <Header />
-        <main className="main">{children}</main>
-        <footer className="site-footer">
-          <div className="container">
-            © {new Date().getFullYear()} John Fowler Restoration · Auckland,
-            New Zealand
-          </div>
-        </footer>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
