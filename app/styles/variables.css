@@ -1,0 +1,140 @@
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PRIMITIVE COLOR SCALES
+   Raw palette — reference semantic tokens below, not these.
+   NOTE: Hex scales are interpolated from confirmed anchor
+   values (#6B4C3B, #2A6F6E, #A57C00). Update if Figma
+   values differ.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+:root {
+    /* Neutrals — sage-tinted */
+    --neutral-0:   #ffffff;
+    --neutral-50:  #f0f4f3;
+    --neutral-100: #e2eae8;
+    --neutral-200: #c5d4d1;
+    --neutral-300: #a3bcb8;
+    --neutral-400: #7a9e99;
+    --neutral-500: #567872;
+    --neutral-600: #3e5a55;
+    --neutral-700: #2d4440;
+    --neutral-800: #1e2e2c;
+    --neutral-900: #0f1918;
+
+    /* Millbrook — warm brown */
+    --millbrook-50:  #f5ede6;
+    --millbrook-100: #e8d4c4;
+    --millbrook-200: #d4b49a;
+    --millbrook-300: #bc9070;
+    --millbrook-400: #9e6e50;
+    --millbrook-500: #6b4c3b;
+    --millbrook-600: #573c2e;
+    --millbrook-700: #422d22;
+    --millbrook-800: #2e1f17;
+    --millbrook-900: #1a110d;
+
+    /* Paradiso — teal */
+    --paradiso-50:  #e8f3f3;
+    --paradiso-100: #c5e0df;
+    --paradiso-200: #96c8c7;
+    --paradiso-300: #64adac;
+    --paradiso-400: #3d9190;
+    --paradiso-500: #2a6f6e;
+    --paradiso-600: #215857;
+    --paradiso-700: #184241;
+    --paradiso-800: #102c2b;
+    --paradiso-900: #081716;
+
+    /* Pirate Gold */
+    --pirate-gold-50:  #faf4e0;
+    --pirate-gold-100: #f2e4b0;
+    --pirate-gold-200: #e6ce78;
+    --pirate-gold-300: #d4b23c;
+    --pirate-gold-400: #bf9614;
+    --pirate-gold-500: #a57c00;
+    --pirate-gold-600: #856300;
+    --pirate-gold-700: #634a00;
+    --pirate-gold-800: #423100;
+    --pirate-gold-900: #211900;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SEMANTIC COLOR TOKENS
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+:root {
+    /* Backgrounds */
+    --color-bg:            var(--neutral-50);
+    --color-surface:       var(--neutral-0);
+
+    /* Text */
+    --color-text:          var(--neutral-900);
+    --color-text-muted:    var(--neutral-600);
+    --color-text-subtle:   var(--neutral-400);
+    --color-text-on-dark:  var(--neutral-0);
+
+    /* Borders */
+    --color-border:        var(--neutral-200);
+    --color-border-strong: var(--neutral-300);
+
+    /* Brand */
+    --color-accent:        var(--millbrook-500);
+    --color-accent-hover:  var(--millbrook-600);
+    --color-teal:          var(--paradiso-500);
+    --color-teal-hover:    var(--paradiso-600);
+    --color-gold:          var(--pirate-gold-500);
+
+    /* Header */
+    --color-header-bg:     var(--neutral-0);
+    --color-header-text:   var(--neutral-900);
+
+    /* Footer */
+    --color-footer-bg:     var(--millbrook-500);
+    --color-footer-text:   var(--millbrook-50);
+
+    /* Status */
+    --color-sold:          #c22222;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SHADOWS  (xxsmall → xxlarge)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+:root {
+    --shadow-xxsmall: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-xsmall:  0 1px 4px rgba(0, 0, 0, 0.07);
+    --shadow-small:   0 2px 8px rgba(0, 0, 0, 0.09);
+    --shadow-medium:  0 4px 16px rgba(0, 0, 0, 0.12);
+    --shadow-large:   0 8px 24px rgba(0, 0, 0, 0.14);
+    --shadow-xlarge:  0 12px 40px rgba(0, 0, 0, 0.16);
+    --shadow-xxlarge: 0 20px 60px rgba(0, 0, 0, 0.20);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   BORDER RADIUS
+   Large  → 1–2 column elements (cards, modals)
+   Medium → 2–3 column elements (inputs, buttons)
+   Small  → 4+ column elements (badges, chips)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+:root {
+    --radius-small:  4px;
+    --radius-medium: 8px;
+    --radius-large:  16px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SPACING
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+:root {
+    --space-1:  4px;
+    --space-2:  8px;
+    --space-3:  12px;
+    --space-4:  16px;
+    --space-5:  20px;
+    --space-6:  24px;
+    --space-8:  32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+}
