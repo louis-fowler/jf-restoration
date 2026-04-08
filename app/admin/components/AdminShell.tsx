@@ -44,8 +44,8 @@ configureAmplify();
 
 const theme = createTheme({
   palette: {
-    primary: { main: "#5c3d2e" },
-    secondary: { main: "#c8b89a" },
+    primary: { main: "#476a6f" },
+    secondary: { main: "#519e8a" },
   },
   components: {
     MuiButton: {

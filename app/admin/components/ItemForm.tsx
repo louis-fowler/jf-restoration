@@ -249,14 +249,16 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
             onChange={(e) => handleSlugChange(e.target.value)}
             fullWidth
             helperText="Auto-generated from name — used in the URL"
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton onClick={regenerateSlug} size="small" title="Regenerate from name">
-                    <RefreshIcon fontSize="small" />
-                  </IconButton>
-                </InputAdornment>
-              ),
+            slotProps={{
+              input: {
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton onClick={regenerateSlug} size="small" title="Regenerate from name">
+                      <RefreshIcon fontSize="small" />
+                    </IconButton>
+                  </InputAdornment>
+                ),
+              },
             }}
           />
           <TextField
@@ -296,9 +298,11 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
             onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))}
             disabled={form.priceOnApplication || form.sold}
             fullWidth
-            inputProps={{ min: 0 }}
-            InputProps={{
-              startAdornment: <InputAdornment position="start">$</InputAdornment>,
+            slotProps={{
+              htmlInput: { min: 0 },
+              input: {
+                startAdornment: <InputAdornment position="start">$</InputAdornment>,
+              },
             }}
           />
           <FormControlLabel
@@ -348,14 +352,16 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
             }}
             fullWidth
             helperText="Press Enter or comma to add a tag"
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <Button onClick={addTag} size="small" disabled={!form.tagInput.trim()}>
-                    Add
-                  </Button>
-                </InputAdornment>
-              ),
+            slotProps={{
+              input: {
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <Button onClick={addTag} size="small" disabled={!form.tagInput.trim()}>
+                      Add
+                    </Button>
+                  </InputAdornment>
+                ),
+              },
             }}
           />
           {form.tags.length > 0 && (
@@ -379,7 +385,7 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
             Dimensions
           </Typography>
           {form.dimensions.map((dim, i) => (
-            <Grid container key={i} spacing={1} alignItems="center">
+            <Grid container key={i} spacing={1} sx={{ alignItems: "center" }}>
               <Grid size={{ xs: 5 }}>
                 <TextField
                   label="Label"
