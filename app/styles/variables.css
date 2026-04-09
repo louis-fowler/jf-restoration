@@ -1,0 +1,126 @@
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PRIMITIVE COLOR SCALES  (7-step, from Figma)
+   Raw palette — reference semantic tokens below, not these.
+   Step 500 is always the anchor/brand colour.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+:root {
+    /* Neutrals */
+    --neutral-0: #fff;
+    --neutral-50: #f2f2f2;
+    --neutral-100: #d8d8d8;
+    --neutral-300: #b2b2b2;
+    --neutral-500: #7f7f7f;
+    --neutral-600: #4c4c4c;
+    --neutral-800: #191919;
+    --neutral-900: #000;
+
+    /* Millbrook — warm brown */
+    --millbrook-50: #f0edeb;
+    --millbrook-100: #e1dbd7;
+    --millbrook-300: #978175;
+    --millbrook-500: #6b4c3b;
+    --millbrook-600: #553c2f;
+    --millbrook-800: #2a1e17;
+    --millbrook-900: #201611;
+
+    /* Paradiso — teal */
+    --paradiso-50: #e9f0f0;
+    --paradiso-100: #d4e2e2;
+    --paradiso-300: #699a99;
+    --paradiso-500: #2a6f6e;
+    --paradiso-600: #215858;
+    --paradiso-800: #102c2c;
+    --paradiso-900: #0c2121;
+
+    /* Pirate Gold */
+    --pirate-gold-50: #f6f1e5;
+    --pirate-gold-100: #ede4cc;
+    --pirate-gold-300: #c0a34c;
+    --pirate-gold-500: #a57c00;
+    --pirate-gold-600: #846300;
+    --pirate-gold-800: #423100;
+    --pirate-gold-900: #312500;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SEMANTIC COLOR TOKENS
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+:root {
+    /* Backgrounds */
+    --color-bg: var(--neutral-50);
+    --color-surface: var(--neutral-0);
+
+    /* Text */
+    --color-text: var(--neutral-800);
+    --color-text-muted: var(--neutral-600);
+    --color-text-subtle: var(--neutral-500);
+    --color-text-on-dark: var(--neutral-0);
+
+    /* Borders */
+    --color-border: var(--neutral-100);
+    --color-border-strong: var(--neutral-300);
+
+    /* Brand */
+    --color-accent: var(--millbrook-500);
+    --color-accent-hover: var(--millbrook-600);
+    --color-teal: var(--paradiso-500);
+    --color-teal-hover: var(--paradiso-600);
+    --color-gold: var(--pirate-gold-500);
+
+    /* Header */
+    --color-header-bg: var(--paradiso-100);
+    --color-header-text: var(--neutral-800);
+
+    /* Footer */
+    --color-footer-bg: var(--paradiso-100);
+    --color-footer-text: var(--neutral-800);
+
+    /* Status */
+    --color-sold: #c22222;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SHADOWS  (xxsmall → xxlarge)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+:root {
+    --shadow-xxsmall: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-xsmall: 0 1px 4px rgba(0, 0, 0, 0.07);
+    --shadow-small: 0 2px 8px rgba(0, 0, 0, 0.09);
+    --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --shadow-large: 0 8px 24px rgba(0, 0, 0, 0.14);
+    --shadow-xlarge: 0 12px 40px rgba(0, 0, 0, 0.16);
+    --shadow-xxlarge: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   BORDER RADIUS
+   Large  → 1–2 column elements (cards, modals)
+   Medium → 2–3 column elements (inputs, buttons)
+   Small  → 4+ column elements (badges, chips)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+:root {
+    --radius-small: 4px;
+    --radius-medium: 8px;
+    --radius-large: 16px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SPACING
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+:root {
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+}

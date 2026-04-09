@@ -10,13 +10,6 @@ export default async function ItemsPage() {
     <div className="page">
       <div className="container">
         <h1 className="page__heading">Items for Sale</h1>
-        <p className="plp__notice">
-          To make up to date listings, please contact us.{" "}
-          <Link href="/contact" className="plp__notice-link">
-            Find us here
-          </Link>
-          .
-        </p>
         <ul className="plp__grid">
           {items.map((item) => (
             <li key={item.id}>
