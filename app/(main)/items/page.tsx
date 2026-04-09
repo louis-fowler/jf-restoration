@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { fetchItems } from "@/lib/items";
 
 export const revalidate = 60;
@@ -15,9 +16,11 @@ export default async function ItemsPage() {
             <li key={item.id}>
               <Link href={`/items/${item.slug}`} className="item-card">
                 <div className="item-card__image-wrap">
-                  <img
+                  <Image
                     src={item.images[0]}
                     alt={item.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="item-card__image"
                   />
                   {item.sold && (

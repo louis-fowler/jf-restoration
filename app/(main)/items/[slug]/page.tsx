@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { fetchItems } from "@/lib/items";
 
 export const revalidate = 60;
@@ -31,20 +32,31 @@ export default async function ItemPage({
 
         <div className="pdp__grid">
           <div className="pdp__images">
-            <img
-              src={item.images[0]}
-              alt={item.name}
-              className="pdp__main-image"
-            />
+            <div className="pdp__main-image">
+              <Image
+                src={item.images[0]}
+                alt={item.name}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                style={{ objectFit: "cover" }}
+                priority
+              />
+            </div>
             {item.images.length > 1 && (
               <div className="pdp__thumbnails">
                 {item.images.map((src, i) => (
-                  <img
+                  <div
                     key={i}
-                    src={src}
-                    alt={`${item.name} view ${i + 1}`}
                     className={`pdp__thumb${i === 0 ? " pdp__thumb--active" : ""}`}
-                  />
+                  >
+                    <Image
+                      src={src}
+                      alt={`${item.name} view ${i + 1}`}
+                      fill
+                      sizes="70px"
+                      style={{ objectFit: "cover" }}
+                    />
+                  </div>
                 ))}
               </div>
             )}
