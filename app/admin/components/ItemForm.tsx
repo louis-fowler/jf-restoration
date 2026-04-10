@@ -200,6 +200,8 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
       tags: form.tags,
       dimensions: form.dimensions.filter((d) => d.label || d.value),
       images: form.existingImages,
+      // Preserve existing dateAdded on edit; set on new items only
+      ...(item ? { dateAdded: item.dateAdded } : { dateAdded: new Date().toISOString() }),
     };
     await onSave(built, form.newImages.map((n) => n.file));
   };
