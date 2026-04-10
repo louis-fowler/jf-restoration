@@ -736,13 +736,13 @@ h3,
 }
 
 .pdp__main-image {
+    position: relative;
     width: 100%;
     aspect-ratio: 4/3;
-    object-fit: cover;
     border: 1px solid var(--border);
     border-radius: 1px;
     background: #f5f0ea;
-    display: block;
+    overflow: hidden;
 }
 
 .pdp__thumbnails {
@@ -752,15 +752,15 @@ h3,
 }
 
 .pdp__thumb {
+    position: relative;
     width: 4.375rem;
     height: 3.25rem;
-    object-fit: cover;
     border: 2px solid transparent;
     cursor: pointer;
     border-radius: 1px;
     background: #f5f0ea;
     transition: border-color 0.15s;
-    display: block;
+    overflow: hidden;
 }
 
 .pdp__thumb--active,
