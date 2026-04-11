@@ -6,7 +6,7 @@ const SERVICES = [
       "When undertaking any work we aim to restore and preserve the item as close to its original state as possible.",
     ],
     image:
-      "https://placehold.co/600x450/c8b89a/796554?text=Small+Restorations",
+      "/images/sideboardsmall.webp",
     reverse: false,
   },
   {
@@ -15,7 +15,7 @@ const SERVICES = [
       "Sometimes your piece needs a little more than just a touch up. John Fowler is very proficient in working with the extensive structural issues that furniture can encounter — leaving them as good as the day they were made.",
     ],
     image:
-      "https://placehold.co/600x450/8b5e3c/f5ece4?text=Complete+Overhaul",
+      "/images/banda2.webp",
     reverse: true,
   },
   {
@@ -24,7 +24,7 @@ const SERVICES = [
       "Many fine pieces of the 20th century display the French polish shellac finish — to the untrained eye it can appear to simply need a clean. French polish requires skilled hands and an understanding of how to repair its unique nature without losing a patina that has taken years to develop.",
     ],
     image:
-      "https://placehold.co/600x450/d4b896/8b6644?text=French+Polish",
+      "/images/grain.webp",
     reverse: false,
   },
 ];

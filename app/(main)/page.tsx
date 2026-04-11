@@ -4,18 +4,18 @@ const SERVICES: { title: string; image: string; alt: string; href?: string }[] =
   [
     {
       title: "Repairs",
-      image: "https://placehold.co/600x800/796554/ffffff?text=Repairs",
+      image: "/images/banda2.webp",
       alt: "Furniture repairs",
     },
     {
       title: "Shellac & Finishing",
-      image: "https://placehold.co/600x800/567872/ffffff?text=Finishing",
+      image: "/images/grain.webp",
       alt: "Shellac and finishing",
     },
     {
       title: "Items for Sale",
       image:
-        "https://placehold.co/600x800/6b4c3b/ffffff?text=Items+for+Sale",
+        "/images/item.webp",
       alt: "Items for sale",
       href: "/items",
     },
@@ -29,7 +29,7 @@ export default function HomePage() {
         <div className="container">
           <div className="hero__grid">
             <div className="hero__content">
-              <h1 className="hero__heading">About Us</h1>
+              <h1 className="hero__heading">John Fowler Antique Restoration</h1>
               <p className="hero__body">
                 At John Fowler Restoration we have over 25 years of experience
                 working with different types of furniture.
@@ -74,7 +74,7 @@ export default function HomePage() {
                 </li>
               </ul>
               <a
-                href="https://www.instagram.com"
+                href="https://www.instagram.com/johnfowlerrestoration"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hero__instagram"
@@ -99,7 +99,7 @@ export default function HomePage() {
               </a>
             </div>
             <img
-              src="https://placehold.co/600x450/c8b89a/796554?text=John+Fowler+Restoration"
+              src="/images/bannerajusted.webp"
               alt="John Fowler Restoration shop sign"
               className="hero__image"
             />

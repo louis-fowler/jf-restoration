@@ -26,14 +26,14 @@ export default function ContactPage() {
             <p className="contact__text">
               Email:{" "}
               <a
-                href="mailto:johnguyjfowler@gmail.com"
+                href="mailto:johngfowler@gmail.com"
                 className="contact__link"
               >
-                johnguyjfowler@gmail.com
+                johngfowler@gmail.com
               </a>
             </p>
             <a
-              href="https://www.instagram.com"
+              href="https://www.instagram.com/johnfowlerrestoration"
               target="_blank"
               rel="noopener noreferrer"
               className="contact__instagram"
@@ -60,14 +60,14 @@ export default function ContactPage() {
 
           <div>
             <h2 className="contact__heading">Address:</h2>
-            <p className="contact__text">5 Turangi Rd, Grey Lynn</p>
+            <p className="contact__text">5 Tuarangi Rd, Grey Lynn</p>
             <p className="contact__text">Auckland 1021</p>
             <p className="contact__text">New Zealand</p>
           </div>
         </div>
 
         <iframe
-          src="https://maps.google.com/maps?q=5+Turangi+Rd,+Grey+Lynn,+Auckland+1021,+New+Zealand&output=embed"
+          src="https://maps.google.com/maps?q=5+Tuarangi+Rd,+Grey+Lynn,+Auckland+1021,+New+Zealand&output=embed"
           className="contact__map"
           loading="lazy"
           title="John Fowler Restoration location"
