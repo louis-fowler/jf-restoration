@@ -4,6 +4,9 @@ import { useEffect, useState, useCallback, useMemo } from "react";
 import { Authenticator } from "@aws-amplify/ui-react";
 import "@aws-amplify/ui-react/styles.css";
 import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
   AppBar,
   Box,
   Button,
@@ -27,6 +30,12 @@ import {
   Select,
   Snackbar,
   Alert,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableRow,
+  Paper,
   TextField,
   ThemeProvider,
   Toolbar,
@@ -39,10 +48,15 @@ import {
 import AddIcon from "@mui/icons-material/Add";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import LogoutIcon from "@mui/icons-material/Logout";
 import SearchIcon from "@mui/icons-material/Search";
+import TuneIcon from "@mui/icons-material/Tune";
+import ViewListIcon from "@mui/icons-material/ViewList";
+import ViewModuleIcon from "@mui/icons-material/ViewModule";
 import { filterItems, getCategories, DEFAULT_FILTERS } from "@/lib/filter-items";
 import type { FilterState, SoldFilter, SortOption } from "@/lib/filter-items";
+import type { SaveImageEntry } from "./ItemForm";
 
 import { configureAmplify } from "@/lib/amplify";
 import { loadItems, saveItems, uploadItemImage } from "@/lib/admin-storage";
@@ -77,12 +91,19 @@ function ItemManager({ signOut }: { signOut?: () => void }) {
   const [deleteTarget, setDeleteTarget] = useState<Item | null>(null);
   const [snack, setSnack] = useState<Snack | null>(null);
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
+  const [view, setView] = useState<"grid" | "list">("grid");
 
   const categories = useMemo(() => getCategories(items), [items]);
   const filteredItems = useMemo(() => filterItems(items, filters), [items, filters]);
 
   const setFilter = <K extends keyof FilterState>(key: K, value: FilterState[K]) =>
     setFilters((f) => ({ ...f, [key]: value }));
+
+  const activeFilterCount =
+    (filters.query ? 1 : 0) +
+    filters.categories.length +
+    (filters.sold !== "all" ? 1 : 0) +
+    (filters.sort !== "date-desc" ? 1 : 0);
 
   const refresh = useCallback(async () => {
     setLoading(true);
@@ -112,17 +133,21 @@ function ItemManager({ signOut }: { signOut?: () => void }) {
 
   const handleSave = async (
     item: Item,
-    newImageFiles: File[]
+    imageEntries: SaveImageEntry[]
   ) => {
     setSaving(true);
     try {
-      // Upload any new image files first
-      const uploadedUrls = await Promise.all(
-        newImageFiles.map((f) => uploadItemImage(item.id, f))
+      // Upload new images and resolve all URLs in their intended order
+      const imageUrls = await Promise.all(
+        imageEntries.map((entry) =>
+          entry.kind === "existing"
+            ? Promise.resolve(entry.url)
+            : uploadItemImage(item.id, entry.file)
+        )
       );
       const finalItem: Item = {
         ...item,
-        images: [...item.images, ...uploadedUrls],
+        images: imageUrls,
       };
 
       const updated = editingItem
@@ -184,103 +209,125 @@ function ItemManager({ signOut }: { signOut?: () => void }) {
           </Box>
         ) : (
           <>
-            {/* ── Search & filter toolbar ── */}
-            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.5, mb: 2, alignItems: "center" }}>
-              <TextField
-                size="small"
-                placeholder="Search items…"
-                value={filters.query}
-                onChange={(e) => setFilter("query", e.target.value)}
-                sx={{ flexGrow: 1, minWidth: 200 }}
-                slotProps={{
-                  input: {
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <SearchIcon fontSize="small" />
-                      </InputAdornment>
-                    ),
-                  },
-                }}
-              />
-              <Select
-                size="small"
-                value={filters.sort}
-                onChange={(e) => setFilter("sort", e.target.value as SortOption)}
-                sx={{ minWidth: 170 }}
-                aria-label="Sort by"
-              >
-                <MenuItem value="date-desc">Newest first</MenuItem>
-                <MenuItem value="date-asc">Oldest first</MenuItem>
-                <MenuItem value="price-asc">Price: low to high</MenuItem>
-                <MenuItem value="price-desc">Price: high to low</MenuItem>
-                <MenuItem value="name-asc">Name A–Z</MenuItem>
-              </Select>
+            {/* ── Filter accordion ── */}
+            <Accordion disableGutters elevation={0} sx={{ border: "1px solid", borderColor: "divider", borderRadius: 1, mb: 2, "&:before": { display: "none" } }}>
+              <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <TuneIcon fontSize="small" color="action" />
+                  <Typography variant="body2" sx={{ fontWeight: 500 }}>Filter &amp; Sort</Typography>
+                  {activeFilterCount > 0 && (
+                    <Chip label={activeFilterCount} size="small" color="primary" sx={{ height: 20, fontSize: "0.7rem" }} />
+                  )}
+                </Box>
+              </AccordionSummary>
+              <AccordionDetails sx={{ borderTop: "1px solid", borderColor: "divider", display: "flex", flexDirection: "column", gap: 2 }}>
+                <TextField
+                  size="small"
+                  placeholder="Search items…"
+                  value={filters.query}
+                  onChange={(e) => setFilter("query", e.target.value)}
+                  fullWidth
+                  slotProps={{
+                    input: {
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <SearchIcon fontSize="small" />
+                        </InputAdornment>
+                      ),
+                    },
+                  }}
+                />
+                <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.5, alignItems: "flex-end" }}>
+                  <Box>
+                    <Typography variant="caption" color="text.secondary" sx={{ display: "block", mb: 0.5, textTransform: "uppercase", letterSpacing: "0.05em" }}>Sort by</Typography>
+                    <Select
+                      size="small"
+                      value={filters.sort}
+                      onChange={(e) => setFilter("sort", e.target.value as SortOption)}
+                      sx={{ minWidth: 170 }}
+                    >
+                      <MenuItem value="date-desc">Newest first</MenuItem>
+                      <MenuItem value="date-asc">Oldest first</MenuItem>
+                      <MenuItem value="price-asc">Price: low to high</MenuItem>
+                      <MenuItem value="price-desc">Price: high to low</MenuItem>
+                      <MenuItem value="name-asc">Name A–Z</MenuItem>
+                    </Select>
+                  </Box>
+                  <Box>
+                    <Typography variant="caption" color="text.secondary" sx={{ display: "block", mb: 0.5, textTransform: "uppercase", letterSpacing: "0.05em" }}>Availability</Typography>
+                    <ToggleButtonGroup
+                      size="small"
+                      exclusive
+                      value={filters.sold}
+                      onChange={(_, v) => { if (v) setFilter("sold", v as SoldFilter); }}
+                    >
+                      <ToggleButton value="all">All</ToggleButton>
+                      <ToggleButton value="available">Available</ToggleButton>
+                      <ToggleButton value="sold">Sold</ToggleButton>
+                    </ToggleButtonGroup>
+                  </Box>
+                </Box>
+                {categories.length > 0 && (
+                  <Box>
+                    <Typography variant="caption" color="text.secondary" sx={{ display: "block", mb: 0.75, textTransform: "uppercase", letterSpacing: "0.05em" }}>Category</Typography>
+                    <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
+                      {categories.map((cat) => (
+                        <Chip
+                          key={cat}
+                          label={cat}
+                          size="small"
+                          onClick={() =>
+                            setFilters((f) => ({
+                              ...f,
+                              categories: f.categories.includes(cat)
+                                ? f.categories.filter((c) => c !== cat)
+                                : [...f.categories, cat],
+                            }))
+                          }
+                          color={filters.categories.includes(cat) ? "primary" : "default"}
+                          variant={filters.categories.includes(cat) ? "filled" : "outlined"}
+                          sx={{ cursor: "pointer" }}
+                        />
+                      ))}
+                    </Box>
+                  </Box>
+                )}
+              </AccordionDetails>
+            </Accordion>
+
+            {/* ── Meta bar: count + clear + view toggle ── */}
+            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+              <Typography variant="body2" color="text.secondary" sx={{ flexGrow: 1 }}>
+                {filteredItems.length} {filteredItems.length === 1 ? "item" : "items"}
+                {activeFilterCount > 0 && (
+                  <Button size="small" onClick={() => setFilters(DEFAULT_FILTERS)} sx={{ ml: 1, minHeight: "auto", py: 0 }}>
+                    Clear filters
+                  </Button>
+                )}
+              </Typography>
               <ToggleButtonGroup
                 size="small"
                 exclusive
-                value={filters.sold}
-                onChange={(_, v) => { if (v) setFilter("sold", v as SoldFilter); }}
-                aria-label="Availability"
+                value={view}
+                onChange={(_, v) => { if (v) setView(v); }}
+                aria-label="View"
               >
-                <ToggleButton value="all">All</ToggleButton>
-                <ToggleButton value="available">Available</ToggleButton>
-                <ToggleButton value="sold">Sold</ToggleButton>
+                <ToggleButton value="grid" aria-label="Grid view"><ViewModuleIcon fontSize="small" /></ToggleButton>
+                <ToggleButton value="list" aria-label="List view"><ViewListIcon fontSize="small" /></ToggleButton>
               </ToggleButtonGroup>
             </Box>
 
-            {/* ── Category chips ── */}
-            {categories.length > 0 && (
-              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, mb: 2 }}>
-                {categories.map((cat) => (
-                  <Chip
-                    key={cat}
-                    label={cat}
-                    size="small"
-                    onClick={() =>
-                      setFilters((f) => ({
-                        ...f,
-                        categories: f.categories.includes(cat)
-                          ? f.categories.filter((c) => c !== cat)
-                          : [...f.categories, cat],
-                      }))
-                    }
-                    color={filters.categories.includes(cat) ? "primary" : "default"}
-                    variant={filters.categories.includes(cat) ? "filled" : "outlined"}
-                    sx={{ cursor: "pointer" }}
-                  />
-                ))}
-              </Box>
-            )}
-
-            {/* ── Results count ── */}
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-              {filteredItems.length} {filteredItems.length === 1 ? "item" : "items"}
-              {(filters.query || filters.categories.length > 0 || filters.sold !== "all") && (
-                <Button
-                  size="small"
-                  onClick={() => setFilters(DEFAULT_FILTERS)}
-                  sx={{ ml: 1, minHeight: "auto", py: 0 }}
-                >
-                  Clear filters
-                </Button>
-              )}
-            </Typography>
-
-            {/* ── Item grid ── */}
+            {/* ── Items ── */}
             {items.length === 0 ? (
               <Box sx={{ textAlign: "center", py: 8 }}>
-                <Typography variant="h6" color="text.secondary" gutterBottom>
-                  No items yet
-                </Typography>
-                <Typography color="text.secondary">
-                  Tap the + button to add your first item.
-                </Typography>
+                <Typography variant="h6" color="text.secondary" gutterBottom>No items yet</Typography>
+                <Typography color="text.secondary">Tap the + button to add your first item.</Typography>
               </Box>
             ) : filteredItems.length === 0 ? (
               <Box sx={{ textAlign: "center", py: 8 }}>
                 <Typography color="text.secondary">No items match your search.</Typography>
               </Box>
-            ) : (
+            ) : view === "grid" ? (
               <Grid container spacing={2}>
                 {filteredItems.map((item) => (
                   <Grid key={item.id} size={{ xs: 12, sm: 6, md: 4 }}>
@@ -290,7 +337,8 @@ function ItemManager({ signOut }: { signOut?: () => void }) {
                         height={180}
                         image={item.images[0] || "https://placehold.co/600x450/c8b89a/796554?text=No+Image"}
                         alt={item.name}
-                        sx={{ objectFit: "cover" }}
+                        onClick={() => handleOpenEdit(item)}
+                        sx={{ objectFit: "cover", cursor: "pointer" }}
                       />
                       <CardContent sx={{ flexGrow: 1, pb: 1 }}>
                         <Typography variant="h6" sx={{ fontSize: "1rem", fontWeight: 600, lineHeight: 1.3 }}>
@@ -303,11 +351,7 @@ function ItemManager({ signOut }: { signOut?: () => void }) {
                           {item.sold ? (
                             <Chip label="Sold" color="error" size="small" />
                           ) : item.price !== null ? (
-                            <Chip
-                              label={`NZ$${item.price.toLocaleString("en-NZ")}`}
-                              color="success"
-                              size="small"
-                            />
+                            <Chip label={`NZ$${item.price.toLocaleString("en-NZ")}`} color="success" size="small" />
                           ) : (
                             <Chip label="POA" size="small" />
                           )}
@@ -317,25 +361,57 @@ function ItemManager({ signOut }: { signOut?: () => void }) {
                         </Box>
                       </CardContent>
                       <CardActions sx={{ justifyContent: "flex-end", pt: 0 }}>
-                        <IconButton
-                          aria-label="edit"
-                          color="primary"
-                          onClick={() => handleOpenEdit(item)}
-                        >
-                          <EditIcon />
-                        </IconButton>
-                        <IconButton
-                          aria-label="delete"
-                          color="error"
-                          onClick={() => setDeleteTarget(item)}
-                        >
-                          <DeleteIcon />
-                        </IconButton>
+                        <IconButton aria-label="edit" color="primary" onClick={() => handleOpenEdit(item)}><EditIcon /></IconButton>
+                        <IconButton aria-label="delete" color="error" onClick={() => setDeleteTarget(item)}><DeleteIcon /></IconButton>
                       </CardActions>
                     </Card>
                   </Grid>
                 ))}
               </Grid>
+            ) : (
+              <TableContainer component={Paper} elevation={0} sx={{ border: "1px solid", borderColor: "divider" }}>
+                <Table size="small">
+                  <TableBody>
+                    {filteredItems.map((item) => (
+                      <TableRow key={item.id} hover>
+                        <TableCell sx={{ width: 64, p: 1 }}>
+                          <Box
+                            component="img"
+                            src={item.images[0] || "https://placehold.co/64x48/c8b89a/796554?text=+"}
+                            alt={item.name}
+                            onClick={() => handleOpenEdit(item)}
+                            sx={{ width: 64, height: 48, objectFit: "cover", borderRadius: 0.5, display: "block", cursor: "pointer" }}
+                          />
+                        </TableCell>
+                        <TableCell sx={{ minWidth: 180 }}>
+                          <Typography variant="body2" sx={{ fontWeight: 600 }}>{item.name}</Typography>
+                          <Typography variant="caption" color="text.secondary">{item.category}</Typography>
+                        </TableCell>
+                        <TableCell sx={{ width: 110 }}>
+                          {item.sold ? (
+                            <Chip label="Sold" color="error" size="small" />
+                          ) : item.price !== null ? (
+                            <Chip label={`NZ$${item.price.toLocaleString("en-NZ")}`} color="success" size="small" />
+                          ) : (
+                            <Chip label="POA" size="small" />
+                          )}
+                        </TableCell>
+                        <TableCell sx={{ display: { xs: "none", sm: "table-cell" } }}>
+                          <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
+                            {item.tags.map((tag) => (
+                              <Chip key={tag} label={tag} size="small" variant="outlined" />
+                            ))}
+                          </Box>
+                        </TableCell>
+                        <TableCell align="right" sx={{ width: 96, whiteSpace: "nowrap" }}>
+                          <IconButton aria-label="edit" color="primary" size="small" onClick={() => handleOpenEdit(item)}><EditIcon fontSize="small" /></IconButton>
+                          <IconButton aria-label="delete" color="error" size="small" onClick={() => setDeleteTarget(item)}><DeleteIcon fontSize="small" /></IconButton>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </TableContainer>
             )}
           </>
         )}
