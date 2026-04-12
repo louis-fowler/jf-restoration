@@ -488,3 +488,5 @@ export default function AdminShell() {
     </ThemeProvider>
   );
 }
+
+AdminShell.displayName = "AdminShell";

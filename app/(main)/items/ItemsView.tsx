@@ -195,3 +195,5 @@ export default function ItemsView({ items }: { items: Item[] }) {
     </>
   );
 }
+
+ItemsView.displayName = "ItemsView";

@@ -48,3 +48,5 @@ export default function ImageGallery({
     </div>
   );
 }
+
+ImageGallery.displayName = "ImageGallery";

@@ -2,8 +2,13 @@
 
 import dynamic from "next/dynamic";
 
-const AdminShell = dynamic(() => import("./AdminShell"), { ssr: false });
+const AdminShell = dynamic(() => import("./AdminShell"), {
+  ssr: false,
+  displayName: "AdminShell",
+});
 
 export default function AdminLoader() {
   return <AdminShell />;
 }
+
+AdminLoader.displayName = "AdminLoader";
