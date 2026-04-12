@@ -27,6 +27,7 @@ import StarIcon from "@mui/icons-material/Star";
 import StarBorderIcon from "@mui/icons-material/StarBorder";
 
 import type { Item, ItemDimension } from "@/lib/items";
+import { resolveImageUrl } from "@/lib/admin-storage";
 import { slugify } from "@/lib/slugify";
 
 type ImageEntry =
@@ -75,6 +76,8 @@ const EMPTY: FormState = {
 
 export default function ItemForm({ open, item, saving, onClose, onSave }: Props) {
   const [form, setForm] = useState<FormState>(EMPTY);
+  // Maps original S3 URL → presigned URL for display in <img> tags
+  const [resolvedSrcs, setResolvedSrcs] = useState<Record<string, string>>({});
   const slugManuallyEdited = useRef(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -82,7 +85,9 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
   useEffect(() => {
     if (!open) return;
     slugManuallyEdited.current = false;
+    setResolvedSrcs({});
     if (item) {
+      const images = [...new Set(item.images ?? [])].map((url) => ({ kind: "existing" as const, url }));
       setForm({
         name: item.name,
         slug: item.slug,
@@ -94,8 +99,20 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
         tagInput: "",
         tags: item.tags ?? [],
         dimensions: item.dimensions.map((d) => ({ ...d })),
-        images: item.images.map((url) => ({ kind: "existing", url })),
+        images,
       });
+      // Resolve presigned URLs for all existing images
+      const uniqueImageUrls = [...new Set(item.images ?? [])];
+      if (uniqueImageUrls.length) {
+        Promise.all(
+          uniqueImageUrls.map(async (url) => {
+            const resolved = await resolveImageUrl(url);
+            return [url, resolved] as const;
+          })
+        )
+          .then((pairs) => setResolvedSrcs(Object.fromEntries(pairs)))
+          .catch(() => {});
+      }
     } else {
       setForm(EMPTY);
     }
@@ -445,7 +462,9 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
           )}
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.5 }}>
             {form.images.map((entry, i) => {
-              const src = entry.kind === "existing" ? entry.url : entry.preview;
+              const src = entry.kind === "existing"
+                ? (resolvedSrcs[entry.url] ?? entry.url)
+                : entry.preview;
               const isMain = i === 0;
               const isNew = entry.kind === "new";
               return (
@@ -545,3 +564,5 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
     </Dialog>
   );
 }
+
+ItemForm.displayName = "ItemForm";

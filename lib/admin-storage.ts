@@ -1,4 +1,4 @@
-import { uploadData, downloadData } from "aws-amplify/storage";
+import { uploadData, downloadData, getUrl } from "aws-amplify/storage";
 import type { Item } from "./items";
 
 /** Downloads items.json from S3 and parses it. Returns [] on first use or error. */
@@ -6,6 +6,7 @@ export async function loadItems(): Promise<Item[]> {
   try {
     const { body } = await downloadData({ path: "items.json" }).result;
     const text = await body.text();
+    console.log("S3 items.json:", JSON.parse(text));  // add this
     return JSON.parse(text) as Item[];
   } catch {
     return [];
@@ -24,6 +25,23 @@ export async function saveItems(items: Item[]): Promise<void> {
 }
 
 /**
+ * Returns a short-lived presigned URL for an S3 image stored by this app.
+ * Falls back to the original URL if the path can't be resolved.
+ */
+export async function resolveImageUrl(s3Url: string): Promise<string> {
+  try {
+    const path = new URL(s3Url).pathname.slice(1); // strip leading "/"
+    const { url } = await getUrl({
+      path,
+      options: { expiresIn: 3600, validateObjectExistence: false },
+    });
+    return url.href;
+  } catch {
+    return s3Url;
+  }
+}
+
+/**
  * Uploads an image file to S3 under images/{itemId}/ and returns its
  * public HTTPS URL.
  */
@@ -32,7 +50,7 @@ export async function uploadItemImage(
   file: File
 ): Promise<string> {
   const ext = file.name.split(".").pop() || "jpg";
-  const path = `images/${itemId}/${Date.now()}.${ext}`;
+  const path = `images/${itemId}/${crypto.randomUUID()}.${ext}`;
 
   await uploadData({
     path,
