@@ -24,65 +24,77 @@ export default async function ItemPage({
   }
 
   return (
-    <div className="page">
-      <div className="container">
-        <Link href="/items" className="pdp__back">
-          ← Back to items
-        </Link>
-
-        <div className="pdp__grid">
+    <div className="pdp">
+      <div className="pdp__inner">
+        {/* ── Left: gallery ──────────────────────── */}
+        <div>
+          <Link href="/items" className="pdp__back">
+            ← Back to items
+          </Link>
           <ImageGallery images={item.images} name={item.name} />
+        </div>
 
-          <div>
-            <h1 className="pdp__heading">
-              {item.name}
-              {item.sold && <span className="sold-badge">Sold</span>}
-            </h1>
+        {/* ── Right: info ────────────────────────── */}
+        <div className="pdp__info">
+          <div className="eyebrow">
+            No. {item.id} · {item.category}
+          </div>
 
-            {!item.sold && item.price !== null && (
-              <p className="pdp__price">
-                NZ$
-                {item.price.toLocaleString("en-NZ", {
-                  minimumFractionDigits: 2,
-                })}
-              </p>
+          <h1 className="pdp__heading">
+            {item.sold ? (
+              <>
+                {item.name}{" "}
+                <span className="pdp__sold-badge">Sold</span>
+              </>
+            ) : (
+              <em>{item.name}</em>
             )}
+          </h1>
 
-            <p className="pdp__description">{item.description}</p>
+          {!item.sold && item.price !== null && (
+            <p className="pdp__price">
+              NZ$
+              {item.price.toLocaleString("en-NZ", {
+                minimumFractionDigits: 2,
+              })}
+            </p>
+          )}
 
-            {item.dimensions.length > 0 && (
-              <div className="pdp__dimensions">
-                <p className="pdp__dimensions-title">Dimensions</p>
-                <table className="pdp__dimensions-table">
-                  <tbody>
-                    {item.dimensions.map((dim) => (
-                      <tr key={dim.label}>
-                        <td className="pdp__dimensions-label">{dim.label}</td>
-                        <td className="pdp__dimensions-value">{dim.value}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
+          <p className="pdp__description">{item.description}</p>
 
-            <div className="pdp__enquiry">
-              <p>
-                For all purchase enquiries, contact us or phone{" "}
-                <a href="tel:+6493609945" className="pdp__enquiry-link">
-                  (09) 360 9945
-                </a>{" "}
-                or email{" "}
-                <a
-                  href="mailto:johngfowler@gmail.com"
-                  className="pdp__enquiry-link"
-                >
-                  johngfowler@gmail.com
-                </a>
-                .
-              </p>
-              <p>Viewings are by appointment only.</p>
+          {item.dimensions.length > 0 && (
+            <div className="pdp__specs">
+              <p className="pdp__specs-title">Dimensions</p>
+              {item.dimensions.map((dim) => (
+                <div className="pdp__spec-row" key={dim.label}>
+                  <span className="pdp__spec-key">{dim.label}</span>
+                  <span className="pdp__spec-val">{dim.value}</span>
+                </div>
+              ))}
             </div>
+          )}
+
+          <div className="pdp__cta">
+            <a href="tel:0936099450" className="btn btn-primary">
+              Enquire about this piece <span className="arrow">→</span>
+            </a>
+            <Link href="/items" className="btn btn-ghost">
+              See all items
+            </Link>
+            <small>
+              For all purchase enquiries, phone{" "}
+              <a href="tel:0936099450" className="pdp__cta-link">
+                (09) 360 9945
+              </a>{" "}
+              or email{" "}
+              <a
+                href="mailto:johnguyfowler@gmail.com"
+                className="pdp__cta-link"
+              >
+                johnguyfowler@gmail.com
+              </a>
+              . Viewings are by appointment.
+            </small>
           </div>
         </div>
       </div>

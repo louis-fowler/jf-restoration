@@ -3,9 +3,10 @@
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 :root {
-    --font-heading: var(--font-fraunces), Georgia, serif;
-    --font-body:    var(--font-inter), Arial, sans-serif;
-    --font-ui:      var(--font-julius), var(--font-inter), Arial, sans-serif;
+    --font-display: var(--font-fraunces), georgia, serif;
+    --font-heading: var(--font-fraunces), georgia, serif;
+    --font-body: var(--font-inter), arial, sans-serif;
+    --font-ui: var(--font-inter), arial, sans-serif;
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -13,23 +14,21 @@
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 :root {
-    --text-h1: 4.5rem;   /* 72px — line-height 100% */
-    --text-h2: 3.75rem;  /* 60px — line-height 100% */
-    --text-h3: 3rem;     /* 48px — line-height 100% */
-    --text-h4: 2.25rem;  /* 36px — line-height 140% */
-    --text-h5: 1.5rem;   /* 24px — line-height 140% */
-    --text-h6: 1rem;     /* 16px — line-height 100% */
-
-    --leading-tight:  1;
+    --text-h1: clamp(48px, 6.4vw, 92px);
+    --text-h2: clamp(36px, 4.4vw, 60px);
+    --text-h3: clamp(28px, 3vw, 40px);
+    --text-h4: 2.25rem;
+    --text-h5: 1.5rem;
+    --text-h6: 1rem;
+    --leading-tight: 0.98;
+    --leading-snug: 1.02;
     --leading-normal: 1.4;
-    --leading-body:   1.6;
-
-    /* Body scale */
-    --text-large:  1.25rem;  /* 20px */
-    --text-medium: 1.125rem; /* 18px */
-    --text-base:   1rem;     /* 16px */
-    --text-small:  0.875rem; /* 14px */
-    --text-tiny:   0.75rem;  /* 12px */
+    --leading-body: 1.7;
+    --text-large: 1.25rem;
+    --text-medium: 1.125rem;
+    --text-base: 1rem;
+    --text-small: 0.875rem;
+    --text-tiny: 0.75rem;
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -43,15 +42,20 @@ body {
     font-weight: 400;
 }
 
-h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-display);
     font-weight: 400;
-    color: var(--color-text);
+    color: var(--c-ink);
 }
 
 h1 { font-size: var(--text-h1); line-height: var(--leading-tight); }
-h2 { font-size: var(--text-h2); line-height: var(--leading-tight); }
-h3 { font-size: var(--text-h3); line-height: var(--leading-tight); }
+h2 { font-size: var(--text-h2); line-height: var(--leading-snug); }
+h3 { font-size: var(--text-h3); line-height: 1.05; }
 h4 { font-size: var(--text-h4); line-height: var(--leading-normal); }
 h5 { font-size: var(--text-h5); line-height: var(--leading-normal); }
 h6 { font-size: var(--text-h6); line-height: var(--leading-tight); }
@@ -60,25 +64,23 @@ h6 { font-size: var(--text-h6); line-height: var(--leading-tight); }
    UTILITY CLASSES
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-/* Size */
-.text-large  { font-size: var(--text-large); }
+.text-large { font-size: var(--text-large); }
 .text-medium { font-size: var(--text-medium); }
-.text-base   { font-size: var(--text-base); }
-.text-small  { font-size: var(--text-small); }
-.text-tiny   { font-size: var(--text-tiny); }
+.text-base { font-size: var(--text-base); }
+.text-small { font-size: var(--text-small); }
+.text-tiny { font-size: var(--text-tiny); }
 
-/* Weight */
 .font-extra-bold { font-weight: 800; }
-.font-bold       { font-weight: 700; }
-.font-semi-bold  { font-weight: 600; }
-.font-medium     { font-weight: 500; }
-.font-normal     { font-weight: 400; }
-.font-light      { font-weight: 300; }
+.font-bold { font-weight: 700; }
+.font-semi-bold { font-weight: 600; }
+.font-medium { font-weight: 500; }
+.font-normal { font-weight: 400; }
+.font-light { font-weight: 300; }
 
-/* Family */
+.font-display { font-family: var(--font-display); }
 .font-heading { font-family: var(--font-heading); }
-.font-body    { font-family: var(--font-body); }
-.font-ui      { font-family: var(--font-ui); }
+.font-body { font-family: var(--font-body); }
+.font-ui { font-family: var(--font-ui); }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    RESPONSIVE — MOBILE OVERRIDES
@@ -86,11 +88,11 @@ h6 { font-size: var(--text-h6); line-height: var(--leading-tight); }
 
 @media (max-width: 768px) {
     :root {
-        --text-h1: 3rem;     /* 48px */
-        --text-h2: 2.25rem;  /* 36px */
-        --text-h3: 1.75rem;  /* 28px */
-        --text-h4: 1.5rem;   /* 24px */
-        --text-h5: 1.25rem;  /* 20px */
-        --text-h6: 1rem;     /* 16px */
+        --text-h1: clamp(40px, 11vw, 56px);
+        --text-h2: clamp(30px, 8vw, 44px);
+        --text-h3: 1.75rem;
+        --text-h4: 1.5rem;
+        --text-h5: 1.25rem;
+        --text-h6: 1rem;
     }
 }

@@ -41,7 +41,7 @@ export default function ItemsView({ items }: { items: Item[] }) {
 
   return (
     <>
-      {/* ── Filter accordion ─────────────────────────── */}
+      {/* ── Filter accordion ─────────────────────── */}
       <div className="plp__accordion">
         <button
           className="plp__accordion-trigger"
@@ -50,8 +50,20 @@ export default function ItemsView({ items }: { items: Item[] }) {
           aria-expanded={open}
         >
           <span className="plp__accordion-label">
-            <svg className="plp__filter-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+            <svg
+              className="plp__filter-icon"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 4h12M4 8h8M6 12h4"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
             </svg>
             Filter &amp; Sort
           </span>
@@ -60,17 +72,38 @@ export default function ItemsView({ items }: { items: Item[] }) {
               <span className="plp__active-badge">{activeCount}</span>
             )}
             <svg
-              className={["plp__chevron", open ? "plp__chevron--open" : ""].filter(Boolean).join(" ")}
-              width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"
+              className={[
+                "plp__chevron",
+                open ? "plp__chevron--open" : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
             >
-              <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              <path
+                d="M4 6l4 4 4-4"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </span>
         </button>
 
-        <div className={["plp__accordion-body", open ? "plp__accordion-body--open" : ""].filter(Boolean).join(" ")}>
+        <div
+          className={[
+            "plp__accordion-body",
+            open ? "plp__accordion-body--open" : "",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        >
           <div className="plp__accordion-inner">
-            {/* Search */}
             <div className="plp__search-wrap">
               <input
                 className="plp__search"
@@ -82,7 +115,6 @@ export default function ItemsView({ items }: { items: Item[] }) {
               />
             </div>
 
-            {/* Controls row */}
             <div className="plp__controls">
               <label className="plp__control-label">
                 Availability
@@ -113,7 +145,6 @@ export default function ItemsView({ items }: { items: Item[] }) {
               </label>
             </div>
 
-            {/* Category chips */}
             {categories.length > 0 && (
               <div className="plp__categories">
                 <span className="plp__control-label">Category</span>
@@ -123,8 +154,12 @@ export default function ItemsView({ items }: { items: Item[] }) {
                       key={cat}
                       className={[
                         "plp__category-chip",
-                        filters.categories.includes(cat) ? "plp__category-chip--active" : "",
-                      ].filter(Boolean).join(" ")}
+                        filters.categories.includes(cat)
+                          ? "plp__category-chip--active"
+                          : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" ")}
                       onClick={() => toggleCategory(cat)}
                       type="button"
                     >
@@ -138,7 +173,7 @@ export default function ItemsView({ items }: { items: Item[] }) {
         </div>
       </div>
 
-      {/* ── Results meta ─────────────────────────────── */}
+      {/* ── Results meta ─────────────────────────── */}
       <div className="plp__meta">
         <span className="plp__count">
           {filtered.length} {filtered.length === 1 ? "item" : "items"}
@@ -150,12 +185,12 @@ export default function ItemsView({ items }: { items: Item[] }) {
         )}
       </div>
 
-      {/* ── Grid ─────────────────────────────────────── */}
+      {/* ── Grid ─────────────────────────────────── */}
       {filtered.length === 0 ? (
         <p className="plp__empty">No items match your search.</p>
       ) : (
         <ul className="plp__grid">
-          {filtered.map((item) => (
+          {filtered.map((item, i) => (
             <li key={item.id}>
               <Link href={`/items/${item.slug}`} className="item-card">
                 <div className="item-card__image-wrap">
@@ -171,6 +206,9 @@ export default function ItemsView({ items }: { items: Item[] }) {
                       Sold
                     </span>
                   )}
+                  <span className="item-card__num">
+                    № {String(i + 1).padStart(2, "0")}
+                  </span>
                 </div>
                 <div className="item-card__info">
                   <p className="item-card__name">{item.name}</p>
@@ -178,7 +216,9 @@ export default function ItemsView({ items }: { items: Item[] }) {
                     className={[
                       "item-card__price",
                       item.sold ? "item-card__price--sold" : "",
-                    ].filter(Boolean).join(" ")}
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
                   >
                     {item.sold
                       ? "Sold"
@@ -186,6 +226,7 @@ export default function ItemsView({ items }: { items: Item[] }) {
                         ? `NZ$${item.price.toLocaleString("en-NZ", { minimumFractionDigits: 2 })}`
                         : "POA"}
                   </p>
+                  <p className="item-card__category">{item.category}</p>
                 </div>
               </Link>
             </li>

@@ -1,79 +1,76 @@
+import ContactForm from "./ContactForm";
+
 export default function ContactPage() {
   return (
-    <div className="page">
-      <div className="container">
-        <div className="contact__grid">
-          <div>
-            <h2 className="contact__heading">Hours:</h2>
-            <p className="contact__text">Monday – Friday: 8am – 8pm</p>
-            <p className="contact__text">Weekends: by appointment</p>
-          </div>
-
-          <div>
-            <h2 className="contact__heading">Contact:</h2>
-            <p className="contact__text">
-              Ph:{" "}
-              <a href="tel:+6493609945" className="contact__link">
-                (09) 360 9945
-              </a>
-            </p>
-            <p className="contact__text">
-              Mobile:{" "}
-              <a href="tel:+64210276994" className="contact__link">
-                (021) 0276 9947
-              </a>
-            </p>
-            <p className="contact__text">
-              Email:{" "}
-              <a
-                href="mailto:johngfowler@gmail.com"
-                className="contact__link"
-              >
-                johngfowler@gmail.com
-              </a>
-            </p>
-            <a
-              href="https://www.instagram.com/johnfowlerrestoration"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact__instagram"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
-              </svg>
-              <span>Instagram</span>
-            </a>
-          </div>
-
-          <div>
-            <h2 className="contact__heading">Address:</h2>
-            <p className="contact__text">5 Tuarangi Rd, Grey Lynn</p>
-            <p className="contact__text">Auckland 1021</p>
-            <p className="contact__text">New Zealand</p>
-          </div>
+    <>
+      {/* ── PLP-style header ──────────────────────── */}
+      <section className="plp-hdr">
+        <div className="plp-hdr__inner">
+          <div className="eyebrow">Get in touch</div>
+          <h1>
+            Bring a piece <em>to the bench.</em>
+          </h1>
+          <p>
+            For repairs, restoration enquiries or to arrange a viewing of items
+            for sale — drop a line or pay us a visit. The workshop is open
+            Monday to Friday, with weekends by appointment.
+          </p>
         </div>
+      </section>
 
-        <iframe
-          src="https://maps.google.com/maps?q=5+Tuarangi+Rd,+Grey+Lynn,+Auckland+1021,+New+Zealand&output=embed"
-          className="contact__map"
-          loading="lazy"
-          title="John Fowler Restoration location"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
-      </div>
-    </div>
+      {/* ── Details + form ────────────────────────── */}
+      <section className="contact-section">
+        <div className="contact-section__inner">
+          <div className="contact-details">
+            <div className="contact-block">
+              <div className="contact-block__label">Visit</div>
+              <div className="contact-block__value">
+                5 Tuarangi Road
+                <br />
+                Grey Lynn, Auckland 1021
+              </div>
+            </div>
+            <div className="contact-block">
+              <div className="contact-block__label">Hours</div>
+              <div className="contact-block__value">
+                Mon–Fri · 8am – 8pm
+                <br />
+                Weekends by appointment
+              </div>
+            </div>
+            <div className="contact-block">
+              <div className="contact-block__label">Phone</div>
+              <div className="contact-block__value">
+                <a href="tel:0936099450">(09) 360 9945</a>
+                <br />
+                <a href="tel:02102769947">(021) 0276 9947</a>
+              </div>
+            </div>
+            <div className="contact-block">
+              <div className="contact-block__label">Email</div>
+              <div className="contact-block__value">
+                <a href="mailto:johnguyfowler@gmail.com">
+                  johnguyfowler@gmail.com
+                </a>
+              </div>
+            </div>
+            <div className="contact-block">
+              <div className="contact-block__label">Elsewhere</div>
+              <div className="contact-block__value">
+                <a
+                  href="https://www.instagram.com/johnfowlerrestoration"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  @johnfowlerrestoration
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <ContactForm />
+        </div>
+      </section>
+    </>
   );
 }

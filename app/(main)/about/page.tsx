@@ -1,72 +1,119 @@
+import Link from "next/link";
+
 const SERVICES = [
   {
-    heading: "Small Restorations",
-    text: [
-      "Small restorations include things like loose drawers, wobbly tables, wobbly chairs, filling and patching. These are issues that can happen in their lifetime that perhaps a new owner wants dealt with before they start a new chapter.",
-      "When undertaking any work we aim to restore and preserve the item as close to its original state as possible.",
-    ],
-    image:
-      "/images/sideboardsmall.webp",
-    reverse: false,
+    no: "01",
+    name: "Small Restorations",
+    desc: "Loose drawers, wobbly tables, filling and patching. The kind of quiet repairs a good piece wants before it starts its next chapter.",
   },
   {
-    heading: "Complete Overhaul",
-    text: [
-      "Sometimes your piece needs a little more than just a touch up. John Fowler is very proficient in working with the extensive structural issues that furniture can encounter — leaving them as good as the day they were made.",
-    ],
-    image:
-      "/images/banda2.webp",
-    reverse: true,
+    no: "02",
+    name: "Complete Overhaul",
+    desc: "When a piece needs more than a touch-up. Structural work, careful disassembly, and a new lease of life — leaving it as good as the day it was made.",
   },
   {
-    heading: "French Polish / Shellac Finish",
-    text: [
-      "Many fine pieces of the 20th century display the French polish shellac finish — to the untrained eye it can appear to simply need a clean. French polish requires skilled hands and an understanding of how to repair its unique nature without losing a patina that has taken years to develop.",
-    ],
-    image:
-      "/images/grain.webp",
-    reverse: false,
+    no: "03",
+    name: "French Polish & Shellac",
+    desc: "Many fine pieces of the 20th century wear a french polish finish. It takes skilled hands to repair its unique nature without losing years of patina.",
   },
 ];
 
 export default function AboutPage() {
   return (
-    <div className="page">
-      <div className="container">
-        <div className="about-intro">
-          <h1 className="about-intro__heading">What we do</h1>
-          <p className="about-intro__text">
-            With over 25 years of experience, John Fowler has worked in many
-            areas of the furniture restoration industry.
+    <>
+      {/* ── PLP-style header ──────────────────────── */}
+      <section className="plp-hdr">
+        <div className="plp-hdr__inner">
+          <div className="eyebrow">About the workshop</div>
+          <h1>
+            Twenty-five years at <em>one bench.</em>
+          </h1>
+          <p>
+            John Fowler opened the doors of his Grey Lynn workshop in 1999 —
+            and has spent the intervening quarter-century at the same bench,
+            quietly repairing, re-finishing and rescuing antique furniture
+            brought to him from around Aotearoa.
           </p>
         </div>
+      </section>
 
-        {SERVICES.map((service) => (
-          <div
-            key={service.heading}
-            className={[
-              "about-section",
-              service.reverse ? "about-section--reverse" : "",
-            ]
-              .filter(Boolean)
-              .join(" ")}
-          >
-            <img
-              src={service.image}
-              alt={service.heading}
-              className="about-section__image"
-            />
-            <div>
-              <h2 className="about-section__heading">{service.heading}</h2>
-              {service.text.map((para, i) => (
-                <p key={i} className="about-section__text">
-                  {para}
-                </p>
-              ))}
+      {/* ── Craft block ───────────────────────────── */}
+      <section className="craft">
+        <div className="craft__inner">
+          <div className="craft__fig">
+            <img src="/images/banda2.webp" alt="John at the bandsaw" />
+            <img src="/images/grain.webp" alt="French polish grain" />
+          </div>
+          <div className="craft__copy">
+            <div className="eyebrow">The practice</div>
+            <h2>
+              Respect for the grain, <em>and the hand that made it.</em>
+            </h2>
+            <p>
+              Most pieces passing through the workshop were already well-made.
+              The job, more often than not, is to listen — to understand how a
+              thing was joined, what it wants to become again, and where to
+              leave well alone.
+            </p>
+            <p>
+              John works across antique, vintage and bespoke furniture: small
+              repairs, full structural overhauls, veneer and polish work.
+              Finishes are traditional — shellac and french polish, built up by
+              hand over days, not hours.
+            </p>
+            <div className="craft__sig">
+              John Fowler
+              <small>Proprietor · Grey Lynn</small>
             </div>
           </div>
-        ))}
-      </div>
-    </div>
+        </div>
+      </section>
+
+      {/* ── Services list ─────────────────────────── */}
+      <section className="services">
+        <div className="services__inner">
+          <div className="services__head">
+            <div className="services__title">
+              What we <em>do</em>
+            </div>
+            <div className="services__meta">Three services · one bench</div>
+          </div>
+          <div className="services__list">
+            {SERVICES.map((svc) => (
+              <div className="svc" key={svc.no}>
+                <div className="svc__no">{svc.no}</div>
+                <div className="svc__name">{svc.name}</div>
+                <p className="svc__desc">{svc.desc}</p>
+                <Link href="/contact" className="svc__link">
+                  Enquire <span className="arrow">→</span>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Strip ─────────────────────────────────── */}
+      <section className="strip">
+        <div className="strip__inner">
+          <div className="strip__item">
+            <span className="strip__key">25</span>
+            <span className="strip__val">Years at the bench</span>
+          </div>
+          <div className="strip__item">
+            <span className="strip__key">95%</span>
+            <span className="strip__val">Sourced in NZ</span>
+          </div>
+          <div className="strip__item">
+            <span className="strip__key">Shellac</span>
+            <span className="strip__val">Traditional finishes</span>
+          </div>
+          <div className="strip__item">
+            <span className="strip__key">Rimu · Kauri</span>
+            <span className="strip__val">Native timbers</span>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

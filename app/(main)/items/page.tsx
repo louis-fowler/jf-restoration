@@ -7,11 +7,23 @@ export default async function ItemsPage() {
   const items = await fetchItems();
 
   return (
-    <div className="page">
-      <div className="container">
-        <h1 className="page__heading">Items for Sale</h1>
+    <>
+      <section className="plp-hdr">
+        <div className="plp-hdr__inner">
+          <div className="eyebrow">Currently on the floor</div>
+          <h1>
+            Items <em>for sale.</em>
+          </h1>
+          <p>
+            A rotating shelf of vintage and antique pieces — most sourced
+            around New Zealand, then patiently repaired and refinished here at
+            the bench.
+          </p>
+        </div>
+      </section>
+      <div className="plp-wrapper">
         <ItemsView items={items} />
       </div>
-    </div>
+    </>
   );
 }
