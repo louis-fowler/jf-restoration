@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { fetchItems } from "@/lib/items";
+import ImageGallery from "./ImageGallery";
 
 export const revalidate = 60;
 
@@ -31,36 +31,7 @@ export default async function ItemPage({
         </Link>
 
         <div className="pdp__grid">
-          <div className="pdp__images">
-            <div className="pdp__main-image">
-              <Image
-                src={item.images[0]}
-                alt={item.name}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                style={{ objectFit: "cover" }}
-                priority
-              />
-            </div>
-            {item.images.length > 1 && (
-              <div className="pdp__thumbnails">
-                {item.images.map((src, i) => (
-                  <div
-                    key={i}
-                    className={`pdp__thumb${i === 0 ? " pdp__thumb--active" : ""}`}
-                  >
-                    <Image
-                      src={src}
-                      alt={`${item.name} view ${i + 1}`}
-                      fill
-                      sizes="70px"
-                      style={{ objectFit: "cover" }}
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <ImageGallery images={item.images} name={item.name} />
 
           <div>
             <h1 className="pdp__heading">
@@ -103,10 +74,10 @@ export default async function ItemPage({
                 </a>{" "}
                 or email{" "}
                 <a
-                  href="mailto:johnguyjfowler@gmail.com"
+                  href="mailto:johngfowler@gmail.com"
                   className="pdp__enquiry-link"
                 >
-                  johnguyjfowler@gmail.com
+                  johngfowler@gmail.com
                 </a>
                 .
               </p>

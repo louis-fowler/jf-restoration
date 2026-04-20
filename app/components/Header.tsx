@@ -6,7 +6,7 @@ import { useState, useEffect } from "react";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About Us" },
+  { href: "/about", label: "What We Do" },
   { href: "/contact", label: "Contact / Hours" },
 ];
 
@@ -128,3 +128,5 @@ export default function Header() {
     </>
   );
 }
+
+Header.displayName = "Header";

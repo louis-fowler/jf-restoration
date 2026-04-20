@@ -23,11 +23,16 @@ import CloseIcon from "@mui/icons-material/Close";
 import DeleteIcon from "@mui/icons-material/Delete";
 import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
 import RefreshIcon from "@mui/icons-material/Refresh";
+import StarIcon from "@mui/icons-material/Star";
+import StarBorderIcon from "@mui/icons-material/StarBorder";
 
 import type { Item, ItemDimension } from "@/lib/items";
+import { resolveImageUrl } from "@/lib/admin-storage";
 import { slugify } from "@/lib/slugify";
 
-type NewImage = { file: File; preview: string };
+type ImageEntry =
+  | { kind: "existing"; url: string }
+  | { kind: "new"; file: File; preview: string };
 
 type FormState = {
   name: string;
@@ -40,18 +45,20 @@ type FormState = {
   tagInput: string;
   tags: string[];
   dimensions: ItemDimension[];
-  existingImages: string[];
-  newImages: NewImage[];
+  images: ImageEntry[];
 };
+
+export type SaveImageEntry =
+  | { kind: "existing"; url: string }
+  | { kind: "new"; file: File };
 
 interface Props {
   open: boolean;
   item: Item | null;
   saving: boolean;
   onClose: () => void;
-  onSave: (item: Item, newImageFiles: File[]) => Promise<void>;
+  onSave: (item: Item, images: SaveImageEntry[]) => Promise<void>;
 }
-
 
 const EMPTY: FormState = {
   name: "",
@@ -64,12 +71,13 @@ const EMPTY: FormState = {
   tagInput: "",
   tags: [],
   dimensions: [],
-  existingImages: [],
-  newImages: [],
+  images: [],
 };
 
 export default function ItemForm({ open, item, saving, onClose, onSave }: Props) {
   const [form, setForm] = useState<FormState>(EMPTY);
+  // Maps original S3 URL → presigned URL for display in <img> tags
+  const [resolvedSrcs, setResolvedSrcs] = useState<Record<string, string>>({});
   const slugManuallyEdited = useRef(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -77,7 +85,9 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
   useEffect(() => {
     if (!open) return;
     slugManuallyEdited.current = false;
+    setResolvedSrcs({});
     if (item) {
+      const images = [...new Set(item.images ?? [])].map((url) => ({ kind: "existing" as const, url }));
       setForm({
         name: item.name,
         slug: item.slug,
@@ -89,9 +99,20 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
         tagInput: "",
         tags: item.tags ?? [],
         dimensions: item.dimensions.map((d) => ({ ...d })),
-        existingImages: [...item.images],
-        newImages: [],
+        images,
       });
+      // Resolve presigned URLs for all existing images
+      const uniqueImageUrls = [...new Set(item.images ?? [])];
+      if (uniqueImageUrls.length) {
+        Promise.all(
+          uniqueImageUrls.map(async (url) => {
+            const resolved = await resolveImageUrl(url);
+            return [url, resolved] as const;
+          })
+        )
+          .then((pairs) => setResolvedSrcs(Object.fromEntries(pairs)))
+          .catch(() => {});
+      }
     } else {
       setForm(EMPTY);
     }
@@ -161,24 +182,27 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
   // Images
   const handleImageFiles = (files: FileList | null) => {
     if (!files) return;
-    const entries: NewImage[] = Array.from(files).map((file) => ({
+    const entries: ImageEntry[] = Array.from(files).map((file) => ({
+      kind: "new",
       file,
       preview: URL.createObjectURL(file),
     }));
-    setForm((f) => ({ ...f, newImages: [...f.newImages, ...entries] }));
+    setForm((f) => ({ ...f, images: [...f.images, ...entries] }));
   };
 
-  const removeExistingImage = (url: string) => {
-    setForm((f) => ({
-      ...f,
-      existingImages: f.existingImages.filter((u) => u !== url),
-    }));
-  };
-
-  const removeNewImage = (index: number) => {
+  const removeImage = (index: number) => {
     setForm((f) => {
-      URL.revokeObjectURL(f.newImages[index].preview);
-      return { ...f, newImages: f.newImages.filter((_, i) => i !== index) };
+      const entry = f.images[index];
+      if (entry.kind === "new") URL.revokeObjectURL(entry.preview);
+      return { ...f, images: f.images.filter((_, i) => i !== index) };
+    });
+  };
+
+  const setMainImage = (index: number) => {
+    setForm((f) => {
+      const images = [...f.images];
+      const [moved] = images.splice(index, 1);
+      return { ...f, images: [moved, ...images] };
     });
   };
 
@@ -199,9 +223,14 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
       description: form.description.trim(),
       tags: form.tags,
       dimensions: form.dimensions.filter((d) => d.label || d.value),
-      images: form.existingImages,
+      images: [], // filled in by AdminShell after upload
+      // Preserve existing dateAdded on edit; set on new items only
+      ...(item ? { dateAdded: item.dateAdded } : { dateAdded: new Date().toISOString() }),
     };
-    await onSave(built, form.newImages.map((n) => n.file));
+    const saveEntries: SaveImageEntry[] = form.images.map((e) =>
+      e.kind === "existing" ? { kind: "existing", url: e.url } : { kind: "new", file: e.file }
+    );
+    await onSave(built, saveEntries);
   };
 
   const isValid = form.name.trim().length > 0;
@@ -426,71 +455,78 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
           <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
             Images
           </Typography>
+          {form.images.length > 0 && (
+            <Typography variant="caption" color="text.secondary">
+              First image is the main image. Click the star to promote any image to main.
+            </Typography>
+          )}
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.5 }}>
-            {form.existingImages.map((url) => (
-              <Box key={url} sx={{ position: "relative", width: 100, height: 100 }}>
-                <Box
-                  component="img"
-                  src={url}
-                  alt="existing"
-                  sx={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    borderRadius: 1,
-                    border: "1px solid",
-                    borderColor: "divider",
-                  }}
-                />
-                <IconButton
-                  onClick={() => removeExistingImage(url)}
-                  size="small"
-                  sx={{
-                    position: "absolute",
-                    top: 2,
-                    right: 2,
-                    bgcolor: "rgba(0,0,0,0.55)",
-                    color: "white",
-                    p: 0.5,
-                    "&:hover": { bgcolor: "rgba(0,0,0,0.75)" },
-                  }}
-                >
-                  <CloseIcon fontSize="small" />
-                </IconButton>
-              </Box>
-            ))}
-            {form.newImages.map((img, i) => (
-              <Box key={i} sx={{ position: "relative", width: 100, height: 100 }}>
-                <Box
-                  component="img"
-                  src={img.preview}
-                  alt="new upload"
-                  sx={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    borderRadius: 1,
-                    border: "2px solid",
-                    borderColor: "primary.main",
-                  }}
-                />
-                <IconButton
-                  onClick={() => removeNewImage(i)}
-                  size="small"
-                  sx={{
-                    position: "absolute",
-                    top: 2,
-                    right: 2,
-                    bgcolor: "rgba(0,0,0,0.55)",
-                    color: "white",
-                    p: 0.5,
-                    "&:hover": { bgcolor: "rgba(0,0,0,0.75)" },
-                  }}
-                >
-                  <CloseIcon fontSize="small" />
-                </IconButton>
-              </Box>
-            ))}
+            {form.images.map((entry, i) => {
+              const src = entry.kind === "existing"
+                ? (resolvedSrcs[entry.url] ?? entry.url)
+                : entry.preview;
+              const isMain = i === 0;
+              const isNew = entry.kind === "new";
+              return (
+                <Box key={i} sx={{ position: "relative", width: 100, height: 100 }}>
+                  <Box
+                    component="img"
+                    src={src}
+                    alt={isNew ? "new upload" : "image"}
+                    sx={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      borderRadius: 1,
+                      border: "2px solid",
+                      borderColor: isMain ? "warning.main" : isNew ? "primary.main" : "divider",
+                    }}
+                  />
+                  {/* Main image star */}
+                  <IconButton
+                    onClick={() => setMainImage(i)}
+                    size="small"
+                    title={isMain ? "Main image" : "Set as main image"}
+                    sx={{
+                      position: "absolute",
+                      bottom: 2,
+                      left: 2,
+                      bgcolor: "rgba(0,0,0,0.55)",
+                      color: isMain ? "warning.light" : "rgba(255,255,255,0.7)",
+                      p: 0.4,
+                      "&:hover": { bgcolor: "rgba(0,0,0,0.75)", color: "warning.light" },
+                    }}
+                  >
+                    {isMain ? <StarIcon sx={{ fontSize: 14 }} /> : <StarBorderIcon sx={{ fontSize: 14 }} />}
+                  </IconButton>
+                  {/* Remove button */}
+                  <IconButton
+                    onClick={() => removeImage(i)}
+                    size="small"
+                    sx={{
+                      position: "absolute",
+                      top: 2,
+                      right: 2,
+                      bgcolor: "rgba(0,0,0,0.55)",
+                      color: "white",
+                      p: 0.5,
+                      "&:hover": { bgcolor: "rgba(0,0,0,0.75)" },
+                    }}
+                  >
+                    <CloseIcon fontSize="small" />
+                  </IconButton>
+                  {isMain && (
+                    <Box sx={{
+                      position: "absolute", bottom: 2, right: 2,
+                      bgcolor: "warning.main", color: "white",
+                      fontSize: "0.6rem", fontWeight: 700, px: 0.5, borderRadius: 0.5, lineHeight: 1.6,
+                    }}>
+                      MAIN
+                    </Box>
+                  )}
+                </Box>
+              );
+            })}
           </Box>
           <Button
             variant="outlined"
@@ -528,3 +564,5 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
     </Dialog>
   );
 }
+
+ItemForm.displayName = "ItemForm";

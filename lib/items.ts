@@ -14,6 +14,7 @@ export type Item = {
   images: string[];
   category: string;
   tags: string[];
+  dateAdded?: string; // ISO 8601, set on creation
 };
 
 const ITEMS: Item[] = [

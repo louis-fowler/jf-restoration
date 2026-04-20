@@ -32,7 +32,7 @@ export default function MainLayout({
                 </li>
                 <li>
                   <Link href="/about" className="site-footer__link">
-                    About Us
+                    What we do
                   </Link>
                 </li>
                 <li>
