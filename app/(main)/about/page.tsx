@@ -9,7 +9,7 @@ const SERVICES = [
   {
     no: "02",
     name: "Complete Overhaul",
-    desc: "When a piece needs more than a touch-up. Structural work, careful disassembly, and a new lease of life — leaving it as good as the day it was made.",
+    desc: "When a piece needs more than a touch-up. Structural work, careful disassembly, and a new lease of life - leaving it as good as the day it was made.",
   },
   {
     no: "03",
@@ -26,10 +26,10 @@ export default function AboutPage() {
         <div className="plp-hdr__inner">
           <div className="eyebrow">About the workshop</div>
           <h1>
-            Twenty-five years at <em>one bench.</em>
+            Over <em>Twenty-five years</em> of experience
           </h1>
           <p>
-            John Fowler opened the doors of his Grey Lynn workshop in 1999 —
+            John Fowler opened the doors of his Grey Lynn workshop in the 90's -
             and has spent the intervening quarter-century at the same bench,
             quietly repairing, re-finishing and rescuing antique furniture
             brought to him from around Aotearoa.
@@ -47,24 +47,20 @@ export default function AboutPage() {
           <div className="craft__copy">
             <div className="eyebrow">The practice</div>
             <h2>
-              Respect for the grain, <em>and the hand that made it.</em>
+              Crafted with <em>care.</em>
             </h2>
             <p>
               Most pieces passing through the workshop were already well-made.
-              The job, more often than not, is to listen — to understand how a
+              The job, more often than not, is to listen - to understand how a
               thing was joined, what it wants to become again, and where to
               leave well alone.
             </p>
             <p>
               John works across antique, vintage and bespoke furniture: small
               repairs, full structural overhauls, veneer and polish work.
-              Finishes are traditional — shellac and french polish, built up by
+              Finishes are traditional - shellac and french polish, built up by
               hand over days, not hours.
             </p>
-            <div className="craft__sig">
-              John Fowler
-              <small>Proprietor · Grey Lynn</small>
-            </div>
           </div>
         </div>
       </section>

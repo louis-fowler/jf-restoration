@@ -9,12 +9,12 @@ export default function HomePage() {
           <div>
             <div className="eyebrow">Antique Restoration · Auckland</div>
             <h1>
-              Hands that remember{" "}
-              <em>how things were made.</em>
+                John Fowler {" "}
+                <em>Antique Restoration</em>
             </h1>
             <p className="hero__body">
               A quiet workshop in Grey Lynn, run by John Fowler. Twenty-five
-              years of repairs, traditional shellac and french polish — and a
+              years of repairs, traditional shellac and french polish - and a
               small shelf of NZ-sourced pieces, carefully brought back to life.
             </p>
             <div className="hero__ctas">
@@ -68,11 +68,11 @@ export default function HomePage() {
           <div className="craft__copy">
             <div className="eyebrow">About the workshop</div>
             <h2>
-              Small repairs. <em>Complete overhauls.</em> And the patient art
+              Small repairs. <em>Complete overhauls.</em> And the art
               of french polish.
             </h2>
             <p>
-              John works with antique, vintage and bespoke furniture — from
+              John works with antique, vintage and bespoke furniture - from
               wobbly drawers and loose joints to full restorations. Where a
               piece calls for it, finishes are built up by hand in traditional
               shellac, polish and wax.
@@ -82,10 +82,6 @@ export default function HomePage() {
               original state as the timber will allow, without losing the patina
               of the life it has already lived.
             </p>
-            <div className="craft__sig">
-              John Fowler
-              <small>Proprietor · Grey Lynn</small>
-            </div>
           </div>
         </div>
       </section>

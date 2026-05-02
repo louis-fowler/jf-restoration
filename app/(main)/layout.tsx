@@ -15,7 +15,7 @@ export default function MainLayout({
           <div className="site-footer__grid">
             <div>
               <Link href="/" className="site-footer__logo">
-                John <em>Fowler</em>
+                <em>John Fowler</em>
               </Link>
               <p className="site-footer__tagline">
                 Antique and vintage furniture restoration in Auckland, New

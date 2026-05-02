@@ -42,7 +42,7 @@ export default function ItemsView({ items }: { items: Item[] }) {
   return (
     <>
       {/* ── Filter accordion ─────────────────────── */}
-      <div className="plp__accordion">
+      {/* <div className="plp__accordion">
         <button
           className="plp__accordion-trigger"
           type="button"
@@ -171,10 +171,10 @@ export default function ItemsView({ items }: { items: Item[] }) {
             )}
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* ── Results meta ─────────────────────────── */}
-      <div className="plp__meta">
+      {/* <div className="plp__meta">
         <span className="plp__count">
           {filtered.length} {filtered.length === 1 ? "item" : "items"}
         </span>
@@ -183,7 +183,7 @@ export default function ItemsView({ items }: { items: Item[] }) {
             Clear filters
           </button>
         )}
-      </div>
+      </div> */}
 
       {/* ── Grid ─────────────────────────────────── */}
       {filtered.length === 0 ? (

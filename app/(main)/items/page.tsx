@@ -15,7 +15,7 @@ export default async function ItemsPage() {
             Items <em>for sale.</em>
           </h1>
           <p>
-            A rotating shelf of vintage and antique pieces — most sourced
+            A rotating shelf of vintage and antique pieces - most sourced
             around New Zealand, then patiently repaired and refinished here at
             the bench.
           </p>

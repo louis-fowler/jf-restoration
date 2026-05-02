@@ -10,7 +10,7 @@
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   TYPE SCALE — DESKTOP
+   TYPE SCALE - DESKTOP
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 :root {
@@ -83,7 +83,7 @@ h6 { font-size: var(--text-h6); line-height: var(--leading-tight); }
 .font-ui { font-family: var(--font-ui); }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   RESPONSIVE — MOBILE OVERRIDES
+   RESPONSIVE - MOBILE OVERRIDES
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 @media (max-width: 768px) {

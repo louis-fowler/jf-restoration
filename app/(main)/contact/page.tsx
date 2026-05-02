@@ -8,11 +8,11 @@ export default function ContactPage() {
         <div className="plp-hdr__inner">
           <div className="eyebrow">Get in touch</div>
           <h1>
-            Bring a piece <em>to the bench.</em>
+            Get in <em>contact.</em>
           </h1>
           <p>
             For repairs, restoration enquiries or to arrange a viewing of items
-            for sale — drop a line or pay us a visit. The workshop is open
+            for sale - drop a line or pay us a visit. The workshop is open
             Monday to Friday, with weekends by appointment.
           </p>
         </div>
