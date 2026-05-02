@@ -7,7 +7,6 @@ import { useState, useEffect } from "react";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About us" },
-  { href: "/items", label: "Items for sale" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -28,9 +27,9 @@ export default function Header() {
         <div className="container site-header__inner">
           <Link href="/" className="site-header__logo">
             <span className="site-header__logo-name">
-              John <em>Fowler</em>
+              <em>John Fowler</em>
             </span>
-            <span className="site-header__logo-est">Restoration · est 1999</span>
+            <span className="site-header__logo-est">Restoration</span>
           </Link>
 
           <nav className="site-header__nav-desktop" aria-label="Main navigation">

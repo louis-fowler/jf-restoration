@@ -41,16 +41,16 @@ export default function ContactPage() {
             <div className="contact-block">
               <div className="contact-block__label">Phone</div>
               <div className="contact-block__value">
-                <a href="tel:0936099450">(09) 360 9945</a>
+                <a href="tel:+6493609945">(09) 360 9945</a>
                 <br />
-                <a href="tel:02102769947">(021) 0276 9947</a>
+                <a href="tel:+642102769947">(021) 0278 9967</a>
               </div>
             </div>
             <div className="contact-block">
               <div className="contact-block__label">Email</div>
               <div className="contact-block__value">
-                <a href="mailto:johnguyfowler@gmail.com">
-                  johnguyfowler@gmail.com
+                <a href="mailto:johngfowler@gmail.com">
+                  johngfowler@gmail.com
                 </a>
               </div>
             </div>
@@ -68,7 +68,8 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <ContactForm />
+            {/* Leave out for now until for is set up */}
+          {/* <ContactForm /> */}
         </div>
       </section>
     </>
