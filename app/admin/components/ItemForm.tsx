@@ -271,7 +271,7 @@ export default function ItemForm({ open, item, saving, onClose, onSave }: Props)
             value={form.slug}
             onChange={(e) => handleSlugChange(e.target.value)}
             fullWidth
-            helperText="Auto-generated from name — used in the URL"
+            helperText="Auto-generated from name - used in the URL"
             slotProps={{
               input: {
                 endAdornment: (

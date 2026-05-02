@@ -162,7 +162,7 @@ function ItemManager({ signOut }: { signOut?: () => void }) {
         severity: "success",
       });
     } catch {
-      setSnack({ message: "Failed to save — check S3 permissions", severity: "error" });
+      setSnack({ message: "Failed to save - check S3 permissions", severity: "error" });
     } finally {
       setSaving(false);
     }

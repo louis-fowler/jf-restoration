@@ -6,8 +6,8 @@ import { useState, useEffect } from "react";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "What We Do" },
-  { href: "/contact", label: "Contact / Hours" },
+  { href: "/about", label: "About us" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Header() {
@@ -16,7 +16,9 @@ export default function Header() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [open]);
 
   return (
@@ -24,7 +26,10 @@ export default function Header() {
       <header className="site-header">
         <div className="container site-header__inner">
           <Link href="/" className="site-header__logo">
-            John Fowler Restoration
+            <span className="site-header__logo-name">
+              <em>John Fowler</em>
+            </span>
+            <span className="site-header__logo-est">Restoration</span>
           </Link>
 
           <nav className="site-header__nav-desktop" aria-label="Main navigation">
@@ -49,7 +54,7 @@ export default function Header() {
 
           <div className="site-header__actions">
             <Link href="/items" className="site-header__cta">
-              Items for Sale
+              Items for sale →
             </Link>
             <button
               className="site-header__hamburger"
@@ -77,7 +82,9 @@ export default function Header() {
               className="site-header__logo"
               onClick={() => setOpen(false)}
             >
-              John Fowler Restoration
+              <span className="site-header__logo-name">
+                John <em>Fowler</em>
+              </span>
             </Link>
             <button
               className="mobile-nav__close"
@@ -120,7 +127,7 @@ export default function Header() {
               className="mobile-nav__btn"
               onClick={() => setOpen(false)}
             >
-              Items for Sale
+              Items for sale →
             </Link>
           </div>
         </div>

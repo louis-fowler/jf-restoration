@@ -1,7 +1,5 @@
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   PRIMITIVE COLOR SCALES  (7-step, from Figma)
-   Raw palette — reference semantic tokens below, not these.
-   Step 500 is always the anchor/brand colour.
+   PRIMITIVE COLOR SCALES  (7-step)
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 :root {
@@ -15,25 +13,31 @@
     --neutral-800: #191919;
     --neutral-900: #000;
 
-    /* Millbrook — warm brown */
-    --millbrook-50: #f0edeb;
-    --millbrook-100: #e1dbd7;
-    --millbrook-300: #978175;
-    --millbrook-500: #6b4c3b;
-    --millbrook-600: #553c2f;
-    --millbrook-800: #2a1e17;
-    --millbrook-900: #201611;
+    /* Parchment */
+    --parchment-50: #fbf7ee;
+    --parchment-100: #f3eee4;
+    --parchment-200: #ebe3d3;
+    --parchment-300: #d7ccb6;
+    --parchment-400: #bfb49a;
+    --parchment-500: #867d6e;
+    --parchment-800: #5b5a52;
 
-    /* Paradiso — teal */
-    --paradiso-50: #e9f0f0;
-    --paradiso-100: #d4e2e2;
-    --paradiso-300: #699a99;
-    --paradiso-500: #2a6f6e;
-    --paradiso-600: #215858;
-    --paradiso-800: #102c2c;
-    --paradiso-900: #0c2121;
+    /* Forest */
+    --forest-100: #c6d4cc;
+    --forest-300: #5d8a72;
+    --forest-500: #1f3a2e;
+    --forest-600: #173020;
+    --forest-800: #0e1c15;
+    --forest-900: #070e0a;
 
-    /* Pirate Gold */
+    /* Oak */
+    --oak-300: #c49a72;
+    --oak-500: #8a5a32;
+    --oak-600: #6e4828;
+    --oak-800: #4c2f18;
+    --oak-900: #30200f;
+
+    /* Pirate Gold (legacy) */
     --pirate-gold-50: #f6f1e5;
     --pirate-gold-100: #ede4cc;
     --pirate-gold-300: #c0a34c;
@@ -44,45 +48,47 @@
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   SEMANTIC COLOR TOKENS
+   DIRECTION A - WORKSHOP - semantic tokens
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 :root {
-    /* Backgrounds */
-    --color-bg: var(--neutral-50);
-    --color-surface: var(--neutral-0);
+    /* Direct tokens (used in new component classes) */
+    --c-bg: #f3eee4;
+    --c-surface: #ebe3d3;
+    --c-card: #fbf7ee;
+    --c-ink: #1e2420;
+    --c-muted: #5b5a52;
+    --c-subtle: #867d6e;
+    --c-forest: #1f3a2e;
+    --c-forest-ink: #0e1c15;
+    --c-oak: #8a5a32;
+    --c-oak-ink: #4c2f18;
+    --c-line: #d7ccb6;
+    --c-sold: #a33131;
 
-    /* Text */
-    --color-text: var(--neutral-800);
-    --color-text-muted: var(--neutral-600);
-    --color-text-subtle: var(--neutral-500);
-    --color-text-on-dark: var(--neutral-0);
-
-    /* Borders */
-    --color-border: var(--neutral-100);
-    --color-border-strong: var(--neutral-300);
-
-    /* Brand */
-    --color-accent: var(--millbrook-500);
-    --color-accent-hover: var(--millbrook-600);
-    --color-teal: var(--paradiso-500);
-    --color-teal-hover: var(--paradiso-600);
-    --color-gold: var(--pirate-gold-500);
-
-    /* Header */
-    --color-header-bg: var(--paradiso-100);
-    --color-header-text: var(--neutral-800);
-
-    /* Footer */
-    --color-footer-bg: var(--paradiso-100);
-    --color-footer-text: var(--neutral-800);
-
-    /* Status */
-    --color-sold: #c22222;
+    /* Semantic aliases (for legacy class compatibility) */
+    --color-bg: var(--c-bg);
+    --color-surface: var(--c-surface);
+    --color-text: var(--c-ink);
+    --color-text-muted: var(--c-muted);
+    --color-text-subtle: var(--c-subtle);
+    --color-text-on-dark: #f3ead3;
+    --color-border: var(--c-line);
+    --color-border-strong: var(--parchment-400);
+    --color-accent: var(--c-forest);
+    --color-accent-hover: var(--c-forest-ink);
+    --color-teal: var(--c-forest);
+    --color-teal-hover: var(--c-forest-ink);
+    --color-gold: var(--c-oak);
+    --color-header-bg: var(--c-bg);
+    --color-header-text: var(--c-ink);
+    --color-footer-bg: var(--c-forest-ink);
+    --color-footer-text: #c9c0a6;
+    --color-sold: var(--c-sold);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   SHADOWS  (xxsmall → xxlarge)
+   SHADOWS
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 :root {
@@ -96,16 +102,13 @@
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   BORDER RADIUS
-   Large  → 1–2 column elements (cards, modals)
-   Medium → 2–3 column elements (inputs, buttons)
-   Small  → 4+ column elements (badges, chips)
+   BORDER RADIUS  (0 across the board - Workshop direction)
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 :root {
-    --radius-small: 4px;
-    --radius-medium: 8px;
-    --radius-large: 16px;
+    --radius-small: 0;
+    --radius-medium: 0;
+    --radius-large: 0;
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

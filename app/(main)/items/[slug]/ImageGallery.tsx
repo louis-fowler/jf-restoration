@@ -13,13 +13,13 @@ export default function ImageGallery({
   const [active, setActive] = useState(0);
 
   return (
-    <div className="pdp__images">
+    <div className="pdp__gallery">
       <div className="pdp__main-image">
         <Image
           src={images[active]}
           alt={name}
           fill
-          sizes="(max-width: 768px) 100vw, 50vw"
+          sizes="(max-width: 768px) 100vw, 55vw"
           style={{ objectFit: "cover" }}
           priority
         />
@@ -38,7 +38,7 @@ export default function ImageGallery({
                 src={src}
                 alt={`${name} view ${i + 1}`}
                 fill
-                sizes="70px"
+                sizes="(max-width: 768px) 25vw, 14vw"
                 style={{ objectFit: "cover" }}
               />
             </button>

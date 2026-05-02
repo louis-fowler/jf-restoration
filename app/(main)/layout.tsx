@@ -13,49 +13,63 @@ export default function MainLayout({
       <footer className="site-footer">
         <div className="container">
           <div className="site-footer__grid">
-            <div className="site-footer__brand">
+            <div>
               <Link href="/" className="site-footer__logo">
-                John Fowler Restoration
+                <em>John Fowler</em>
               </Link>
               <p className="site-footer__tagline">
                 Antique and vintage furniture restoration in Auckland, New
-                Zealand. Over 25 years of experience.
+                Zealand. A small workshop with 25 years of practised hands and
+                a respect for the grain.
               </p>
             </div>
             <div>
-              <p className="site-footer__col-heading">Navigation</p>
+              <p className="site-footer__col-heading">Visit</p>
+              <ul className="site-footer__links">
+                <li className="site-footer__contact-text">5 Tuarangi Road</li>
+                <li className="site-footer__contact-text">Grey Lynn, Auckland 1021</li>
+                <li className="site-footer__contact-text">Mon-Fri · 8am-8pm</li>
+                <li className="site-footer__contact-text">Weekends by appointment</li>
+              </ul>
+            </div>
+            <div>
+              <p className="site-footer__col-heading">Contact</p>
+              <ul className="site-footer__links">
+                <li className="site-footer__contact-text">(09) 360 9945</li>
+                <li className="site-footer__contact-text">(021) 0276 9947</li>
+                <li className="site-footer__contact-text">johngfowler@gmail.com</li>
+              </ul>
+            </div>
+            <div>
+              <p className="site-footer__col-heading">Elsewhere</p>
               <ul className="site-footer__links">
                 <li>
-                  <Link href="/" className="site-footer__link">
-                    Home
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/about" className="site-footer__link">
-                    What we do
-                  </Link>
+                  <a
+                    href="https://www.instagram.com/johnfowlerrestoration"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="site-footer__link"
+                  >
+                    Instagram
+                  </a>
                 </li>
                 <li>
                   <Link href="/items" className="site-footer__link">
-                    Items for Sale
+                    Browse items
                   </Link>
                 </li>
                 <li>
                   <Link href="/contact" className="site-footer__link">
-                    Contact / Hours
+                    Enquire
                   </Link>
                 </li>
               </ul>
             </div>
-            <div>
-              <p className="site-footer__col-heading">Find us</p>
-              <p className="site-footer__contact-text">Auckland, New Zealand</p>
-            </div>
           </div>
-          <div className="site-footer__bottom">
-            © {new Date().getFullYear()} John Fowler Restoration · Auckland,
-            New Zealand
-          </div>
+        </div>
+        <div className="site-footer__bottom">
+          <span>© {new Date().getFullYear()} John Fowler Restoration</span>
+          <span>Grey Lynn · Aotearoa</span>
         </div>
       </footer>
     </>

@@ -1,12 +1,6 @@
 import type { Metadata } from "next";
-import { Julius_Sans_One, Fraunces, Inter } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
-
-const juliusSansOne = Julius_Sans_One({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-julius",
-});
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -30,7 +24,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${juliusSansOne.variable} ${fraunces.variable} ${inter.variable}`}>
+    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
       <body>{children}</body>
     </html>
   );
