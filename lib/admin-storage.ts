@@ -1,13 +1,17 @@
-import { uploadData, downloadData, getUrl } from "aws-amplify/storage";
+import { uploadData, getUrl } from "aws-amplify/storage";
 import type { Item } from "./items";
 
 /** Downloads items.json from S3 and parses it. Returns [] on first use or error. */
 export async function loadItems(): Promise<Item[]> {
+  const bucket = process.env.NEXT_PUBLIC_S3_BUCKET;
+  const region = process.env.NEXT_PUBLIC_AWS_REGION || "ap-southeast-2";
   try {
-    const { body } = await downloadData({ path: "items.json" }).result;
-    const text = await body.text();
-    console.log("S3 items.json:", JSON.parse(text));  // add this
-    return JSON.parse(text) as Item[];
+    const res = await fetch(
+      `https://${bucket}.s3.${region}.amazonaws.com/items.json?t=${Date.now()}`,
+      { cache: "no-store" }
+    );
+    if (!res.ok) return [];
+    return res.json();
   } catch {
     return [];
   }
