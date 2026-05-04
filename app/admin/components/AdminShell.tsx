@@ -150,9 +150,10 @@ function ItemManager({ signOut }: { signOut?: () => void }) {
         images: imageUrls,
       };
 
+      const latest = await loadItems();
       const updated = editingItem
-        ? items.map((i) => (i.id === finalItem.id ? finalItem : i))
-        : [...items, finalItem];
+        ? latest.map((i) => (i.id === finalItem.id ? finalItem : i))
+        : [...latest, finalItem];
 
       await saveItems(updated);
       setItems(updated);
@@ -172,7 +173,8 @@ function ItemManager({ signOut }: { signOut?: () => void }) {
     if (!deleteTarget) return;
     setSaving(true);
     try {
-      const updated = items.filter((i) => i.id !== deleteTarget.id);
+      const latest = await loadItems();
+      const updated = latest.filter((i) => i.id !== deleteTarget.id);
       await saveItems(updated);
       setItems(updated);
       setSnack({ message: "Item deleted", severity: "success" });

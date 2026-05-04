@@ -1026,19 +1026,6 @@ ul {
     color: var(--c-bg);
 }
 
-.item-card__num {
-    position: absolute;
-    top: 12px;
-    right: 14px;
-    font-family: var(--font-display);
-    font-style: italic;
-    color: #fff;
-    mix-blend-mode: difference;
-    opacity: 0.85;
-    font-size: 26px;
-    line-height: 1;
-}
-
 .item-card__info {
     padding: 16px 2px 0;
     display: grid;

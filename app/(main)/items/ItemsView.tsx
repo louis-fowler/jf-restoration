@@ -206,9 +206,6 @@ export default function ItemsView({ items }: { items: Item[] }) {
                       Sold
                     </span>
                   )}
-                  <span className="item-card__num">
-                    № {String(i + 1).padStart(2, "0")}
-                  </span>
                 </div>
                 <div className="item-card__info">
                   <p className="item-card__name">{item.name}</p>
