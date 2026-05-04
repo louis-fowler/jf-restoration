@@ -88,10 +88,10 @@ export default async function ItemPage({
               </a>{" "}
               or email{" "}
               <a
-                href="mailto:johngfowler@gmail.com"
+                href="mailto:johngrey.fowler@gmail.com"
                 className="pdp__cta-link"
               >
-                johngfowler@gmail.com
+                johngrey.fowler@gmail.com
               </a>
               . Viewings are by appointment.
             </small>

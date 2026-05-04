@@ -93,7 +93,7 @@ export default function AboutPage() {
       <section className="strip">
         <div className="strip__inner">
           <div className="strip__item">
-            <span className="strip__key">25</span>
+            <span className="strip__key">25+</span>
             <span className="strip__val">Years at the bench</span>
           </div>
           <div className="strip__item">

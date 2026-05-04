@@ -49,8 +49,8 @@ export default function ContactPage() {
             <div className="contact-block">
               <div className="contact-block__label">Email</div>
               <div className="contact-block__value">
-                <a href="mailto:johngfowler@gmail.com">
-                  johngfowler@gmail.com
+                <a href="mailto:johngrey.fowler@gmail.com">
+                  johngrey.fowler@gmail.com
                 </a>
               </div>
             </div>

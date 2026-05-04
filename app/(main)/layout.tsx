@@ -19,7 +19,7 @@ export default function MainLayout({
               </Link>
               <p className="site-footer__tagline">
                 Antique and vintage furniture restoration in Auckland, New
-                Zealand. A small workshop with 25 years of practised hands and
+                Zealand. A small workshop with 25+ years of practised hands and
                 a respect for the grain.
               </p>
             </div>
@@ -37,7 +37,7 @@ export default function MainLayout({
               <ul className="site-footer__links">
                 <li className="site-footer__contact-text">(09) 360 9945</li>
                 <li className="site-footer__contact-text">(021) 0276 9947</li>
-                <li className="site-footer__contact-text">johngfowler@gmail.com</li>
+                <li className="site-footer__contact-text">johngrey.fowler@gmail.com</li>
               </ul>
             </div>
             <div>
