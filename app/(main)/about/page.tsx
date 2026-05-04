@@ -41,7 +41,7 @@ export default function AboutPage() {
       <section className="craft">
         <div className="craft__inner">
           <div className="craft__fig">
-            <img src="/images/banda2.webp" alt="John at the bandsaw" />
+            <img src="/images/banda_stacked.jpeg" alt="John at the bandsaw" />
             <img src="/images/grain.webp" alt="French polish grain" />
           </div>
           <div className="craft__copy">

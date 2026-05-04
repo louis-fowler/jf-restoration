@@ -28,7 +28,7 @@ export default function HomePage() {
           </div>
           <div>
             <img
-              src="/images/bannerajusted.webp"
+              src="/images/homebanner.webp"
               alt="John Fowler Restoration workshop"
               className="hero__image"
             />
@@ -63,7 +63,7 @@ export default function HomePage() {
         <div className="craft__inner">
           <div className="craft__fig">
             <img src="/images/grain.webp" alt="Grain detail" />
-            <img src="/images/banda2.webp" alt="Bandsaw and clamps" />
+            <img src="/images/banda_stacked.jpeg" alt="Bandsaw and clamps" />
           </div>
           <div className="craft__copy">
             <div className="eyebrow">About the workshop</div>
