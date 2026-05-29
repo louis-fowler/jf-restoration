@@ -1,4 +1,16 @@
+import type { Metadata } from "next";
 import ContactForm from "./ContactForm";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Get in touch with John Fowler Restoration. Visit the workshop at 5 Tuarangi Road, Grey Lynn, Auckland, or call (09) 360 9945. Open Monday to Friday.",
+  openGraph: {
+    title: "Contact | John Fowler Restoration",
+    description:
+      "5 Tuarangi Road, Grey Lynn, Auckland. Open Monday to Friday. Call (09) 360 9945 or email johngrey.fowler@gmail.com.",
+  },
+};
 
 export default function ContactPage() {
   return (
