@@ -83,7 +83,7 @@ export default function Header() {
               onClick={() => setOpen(false)}
             >
               <span className="site-header__logo-name">
-                John <em>Fowler</em>
+                <em>John Fowler</em>
               </span>
             </Link>
             <button

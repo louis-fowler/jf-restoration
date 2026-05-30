@@ -1,4 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "John Fowler has run his Grey Lynn workshop since the 1990s — over 25 years of antique furniture restoration, traditional shellac, and french polish in Auckland.",
+  openGraph: {
+    title: "About | John Fowler Restoration",
+    description:
+      "Over 25 years at the same bench in Grey Lynn, Auckland. Antique furniture restoration, french polish, and traditional shellac finishes.",
+    images: [{ url: "/images/banda_stacked.jpeg", alt: "John at the bandsaw" }],
+  },
+};
 
 const SERVICES = [
   {

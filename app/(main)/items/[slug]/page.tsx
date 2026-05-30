@@ -1,9 +1,35 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { fetchItems } from "@/lib/items";
 import ImageGallery from "./ImageGallery";
 
 export const revalidate = 60;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const items = await fetchItems();
+  const item = items.find((i) => i.slug === slug);
+
+  if (!item) return {};
+
+  return {
+    title: item.name,
+    description: item.description,
+    openGraph: {
+      title: `${item.name} | John Fowler Restoration`,
+      description: item.description,
+      type: "website",
+      ...(item.images[0] && {
+        images: [{ url: item.images[0], alt: item.name }],
+      }),
+    },
+  };
+}
 
 export async function generateStaticParams() {
   const items = await fetchItems();
@@ -23,7 +49,36 @@ export default async function ItemPage({
     notFound();
   }
 
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: item.name,
+    description: item.description,
+    image: item.images,
+    brand: {
+      "@type": "Brand",
+      name: "John Fowler Restoration",
+    },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "NZD",
+      availability: item.sold
+        ? "https://schema.org/SoldOut"
+        : "https://schema.org/InStock",
+      ...(item.price !== null && !item.sold && { price: item.price }),
+      seller: {
+        "@type": "Organization",
+        name: "John Fowler Restoration",
+      },
+    },
+  };
+
   return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
     <div className="pdp">
       <div className="pdp__inner">
         {/* ── Left: gallery ──────────────────────── */}
@@ -99,5 +154,6 @@ export default async function ItemPage({
         </div>
       </div>
     </div>
+    </>
   );
 }

@@ -483,7 +483,6 @@ ul {
     display: grid;
     grid-template-columns: 1.1fr 1fr;
     gap: 56px;
-    align-items: end;
 }
 
 .hero h1 {
@@ -992,7 +991,7 @@ ul {
 
 .item-card__image-wrap {
     position: relative;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1/1;
     overflow: hidden;
     background: var(--c-surface);
     width: 100%;
@@ -1001,7 +1000,7 @@ ul {
 .item-card__image {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     transition: transform 0.5s ease;
     display: block;
 }
@@ -1104,7 +1103,7 @@ ul {
 .pdp__main-image {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1/1;
     background: var(--c-surface);
     overflow: hidden;
 }
