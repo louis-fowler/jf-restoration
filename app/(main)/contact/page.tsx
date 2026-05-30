@@ -67,7 +67,7 @@ export default function ContactPage() {
               </div>
             </div>
             <div className="contact-block">
-              <div className="contact-block__label">Elsewhere</div>
+              <div className="contact-block__label">Instagram</div>
               <div className="contact-block__value">
                 <a
                   href="https://www.instagram.com/johnfowlerrestoration"
