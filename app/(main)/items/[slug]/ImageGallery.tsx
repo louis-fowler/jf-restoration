@@ -20,7 +20,7 @@ export default function ImageGallery({
           alt={name}
           fill
           sizes="(max-width: 768px) 100vw, 55vw"
-          style={{ objectFit: "cover" }}
+          style={{ objectFit: "contain" }}
           priority
         />
       </div>
