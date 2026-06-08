@@ -79,9 +79,7 @@ export default function ContactPage() {
               </div>
             </div>
           </div>
-
-            {/* Leave out for now until for is set up */}
-          {/* <ContactForm /> */}
+          <ContactForm />
         </div>
       </section>
     </>
