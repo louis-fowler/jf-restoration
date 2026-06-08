@@ -4,11 +4,11 @@ import ContactForm from "./ContactForm";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with John Fowler Restoration. Visit the workshop at 5 Tuarangi Road, Grey Lynn, Auckland, or call (09) 360 9945. Open Monday to Friday.",
+    "Get in touch with John Fowler Restoration. Call (09) 360 9945. Open Monday to Friday.",
   openGraph: {
     title: "Contact | John Fowler Restoration",
     description:
-      "5 Tuarangi Road, Grey Lynn, Auckland. Open Monday to Friday. Call (09) 360 9945 or email johngrey.fowler@gmail.com.",
+      "Grey Lynn, Auckland. Open Monday to Friday. Call (09) 360 9945 or email johngrey.fowler@gmail.com.",
   },
 };
 
@@ -34,14 +34,6 @@ export default function ContactPage() {
       <section className="contact-section">
         <div className="contact-section__inner">
           <div className="contact-details">
-            <div className="contact-block">
-              <div className="contact-block__label">Visit</div>
-              <div className="contact-block__value">
-                5 Tuarangi Road
-                <br />
-                Grey Lynn, Auckland 1021
-              </div>
-            </div>
             <div className="contact-block">
               <div className="contact-block__label">Hours</div>
               <div className="contact-block__value">

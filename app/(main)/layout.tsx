@@ -24,15 +24,6 @@ export default function MainLayout({
               </p>
             </div>
             <div>
-              <p className="site-footer__col-heading">Visit</p>
-              <ul className="site-footer__links">
-                <li className="site-footer__contact-text">5 Tuarangi Road</li>
-                <li className="site-footer__contact-text">Grey Lynn, Auckland 1021</li>
-                <li className="site-footer__contact-text">Mon-Fri · 8am-8pm</li>
-                <li className="site-footer__contact-text">Weekends by appointment</li>
-              </ul>
-            </div>
-            <div>
               <p className="site-footer__col-heading">Contact</p>
               <ul className="site-footer__links">
                 <li className="site-footer__contact-text">(09) 360 9945</li>

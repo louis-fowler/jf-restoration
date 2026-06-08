@@ -61,7 +61,6 @@ const localBusinessSchema = {
   email: "johngrey.fowler@gmail.com",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "5 Tuarangi Road",
     addressLocality: "Grey Lynn",
     addressRegion: "Auckland",
     postalCode: "1021",
