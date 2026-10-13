@@ -27,7 +27,7 @@ export default function MainLayout({
               <p className="site-footer__col-heading">Contact</p>
               <ul className="site-footer__links">
                 <li className="site-footer__contact-text">(09) 360 9945</li>
-                <li className="site-footer__contact-text">(021) 0276 9947</li>
+                <li className="site-footer__contact-text">(021) 0278 9967</li>
                 <li className="site-footer__contact-text">johngrey.fowler@gmail.com</li>
               </ul>
             </div>

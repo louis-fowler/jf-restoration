@@ -47,7 +47,7 @@ export default function ContactPage() {
               <div className="contact-block__value">
                 <a href="tel:+6493609945">(09) 360 9945</a>
                 <br />
-                <a href="tel:+642102769947">(021) 0278 9967</a>
+                <a href="tel:+642102789967">(021) 0278 9967</a>
               </div>
             </div>
             <div className="contact-block">
