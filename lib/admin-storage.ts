@@ -1,5 +1,6 @@
 import { uploadData, getUrl } from "aws-amplify/storage";
 import type { Item } from "./items";
+import { resizeImage } from "./resize-image";
 
 /** Downloads items.json from S3 and parses it. Returns [] on first use or error. */
 export async function loadItems(): Promise<Item[]> {
@@ -53,13 +54,16 @@ export async function uploadItemImage(
   itemId: string,
   file: File
 ): Promise<string> {
-  const ext = file.name.split(".").pop() || "jpg";
+  const { blob, ext, type } = await resizeImage(file);
   const path = `images/${itemId}/${crypto.randomUUID()}.${ext}`;
 
   await uploadData({
     path,
-    data: file,
-    options: { contentType: file.type },
+    data: blob,
+    options: {
+      contentType: type,
+      cacheControl: "public, max-age=31536000, immutable",
+    },
   }).result;
 
   const bucket = process.env.NEXT_PUBLIC_S3_BUCKET;
